@@ -2117,7 +2117,17 @@ const entries = Object.assign(Object.create(null), {
   projects: [
     ["project-index", "00_PROJECT_INDEX.sh", "terminal", "Index"],
     ["mk", "MK_Delivery", "folder", "Project"],
-    ["calendar", "Bahra_Hesab", "folder", "Project"],
+    ["gh-algo_trader", "Algo_Trader", "folder", "Python"],
+    ["gh-litex-chart", "Litex_Chart", "folder", "TypeScript"],
+    ["gh-engulfing_data_collector", "Engulfing_Data_Collector", "folder", "Python"],
+    ["gh-linux_download_manager", "Linux_Download_Manager", "folder", "Flutter"],
+    ["gh-celestial", "Celestial", "folder", "C++"],
+    ["gh-algo-trader--improved--copy", "Algo_Trader_Improved", "folder", "Python"],
+    ["gh-bekolo", "Bekolo", "folder", "HTML"],
+    ["gh-my-repo", "My_Repo", "folder", "Repository"],
+    ["gh-uni", "Uni", "folder", "Repository"],
+    ["gh-scholar", "Scholar", "folder", "Repository"],
+    ["gh-data", "Data", "folder", "Repository"],
   ],
   experience: [
     ["mk-role", "MK_Delivery", "folder", "Co-founder"],
@@ -2161,14 +2171,34 @@ const entries = Object.assign(Object.create(null), {
     ["mk-read", "README.md", "doc", "Project overview"],
     ["store", "Google_Play.url", "link", "App listing"],
   ],
-  calendar: [["calendar-read", "README.md", "doc", "Project overview"]],
+  "gh-algo_trader": [["read-algo_trader", "README.md", "doc", "Project overview"]],
+  "gh-litex-chart": [["read-litex-chart", "README.md", "doc", "Project overview"]],
+  "gh-engulfing_data_collector": [["read-engulfing_data_collector", "README.md", "doc", "Project overview"]],
+  "gh-linux_download_manager": [["read-linux_download_manager", "README.md", "doc", "Project overview"]],
+  "gh-celestial": [["read-celestial", "README.md", "doc", "Project overview"]],
+  "gh-algo-trader--improved--copy": [["read-algo-trader--improved--copy", "README.md", "doc", "Project overview"]],
+  "gh-bekolo": [["read-bekolo", "README.md", "doc", "Project overview"]],
+  "gh-my-repo": [["read-my-repo", "README.md", "doc", "Project overview"]],
+  "gh-uni": [["read-uni", "README.md", "doc", "Project overview"]],
+  "gh-scholar": [["read-scholar", "README.md", "doc", "Project overview"]],
+  "gh-data": [["read-data", "README.md", "doc", "Project overview"]],
 });
 const titles = {
   credentials: "Credentials",
   home: "About",
   classic: "Home",
   mk: "MK_Delivery",
-  calendar: "Bahra_Hesab",
+  "gh-algo_trader": "Algo_Trader",
+  "gh-litex-chart": "Litex_Chart",
+  "gh-engulfing_data_collector": "Engulfing_Data_Collector",
+  "gh-linux_download_manager": "Linux_Download_Manager",
+  "gh-celestial": "Celestial",
+  "gh-algo-trader--improved--copy": "Algo_Trader_Improved",
+  "gh-bekolo": "Bekolo",
+  "gh-my-repo": "My_Repo",
+  "gh-uni": "Uni",
+  "gh-scholar": "Scholar",
+  "gh-data": "Data",
 };
 places.slice(1).forEach(([id, label]) => {
   titles[id] = label;
@@ -2222,12 +2252,19 @@ const emailLink =
   "Email me</a>";
 const pages = Object.assign(Object.create(null), {
   "project-index": [
-    "00_PROJECT_INDEX.sh",
-    "Project index",
-    "<h2>MK Delivery</h2><p>A food delivery platform for restaurants and customers in Mekelle. I co-founded the company and worked on its backend and data flow.</p>" +
-      button("Open MK Delivery", "mk") +
-      "<h2>Bahra Hesab</h2><p>A personal programming project centered on the Ethiopian calendar.</p>" +
-      button("Open Bahra Hesab", "calendar"),
+    "00_PROJECT_INDEX.sh", "Project index",
+    "<p>Explore my GitHub projects in the folders below.</p>" +
+    "<h2>Algo Trader</h2>" + button("Open project", "gh-algo_trader") +
+    "<h2>Litex Chart</h2>" + button("Open project", "gh-litex-chart") +
+    "<h2>Engulfing Data Collector</h2>" + button("Open project", "gh-engulfing_data_collector") +
+    "<h2>Linux Download Manager</h2>" + button("Open project", "gh-linux_download_manager") +
+    "<h2>Celestial</h2>" + button("Open project", "gh-celestial") +
+    "<h2>Algo Trader Improved</h2>" + button("Open project", "gh-algo-trader--improved--copy") +
+    "<h2>Bekolo</h2>" + button("Open project", "gh-bekolo") +
+    "<h2>My Repo</h2>" + button("Open project", "gh-my-repo") +
+    "<h2>Uni</h2>" + button("Open project", "gh-uni") +
+    "<h2>Scholar</h2>" + button("Open project", "gh-scholar") +
+    "<h2>Data</h2>" + button("Open project", "gh-data") + "<h2>MK Delivery</h2>" + button("Open project", "mk")
   ],
   "mk-read": [
     "README.md — MK Delivery",
@@ -2236,11 +2273,17 @@ const pages = Object.assign(Object.create(null), {
       external("View on Google Play", play) +
       "</div>",
   ],
-  "calendar-read": [
-    "README.md — Bahra Hesab",
-    "Bahra Hesab",
-    "<p>Bahra Hesab is my Ethiopian calendar programming project. It brings a calendar I use in everyday life into my work as a computer science student.</p>",
-  ],
+  "read-algo_trader": ["README.md \u2014 Algo Trader", "Algo Trader", "<p>GitHub project: Algo Trader.</p><p>Technology: Python.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/algo_trader")],
+  "read-litex-chart": ["README.md \u2014 Litex Chart", "Litex Chart", "<p>GitHub project: Litex Chart.</p><p>Technology: TypeScript.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/litex-chart")],
+  "read-engulfing_data_collector": ["README.md \u2014 Engulfing Data Collector", "Engulfing Data Collector", "<p>GitHub project: Engulfing Data Collector.</p><p>Technology: Python.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/engulfing_data_collector")],
+  "read-linux_download_manager": ["README.md \u2014 Linux Download Manager", "Linux Download Manager", "<p>GitHub project: Linux Download Manager.</p><p>Technology: Flutter.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/linux_download_manager")],
+  "read-celestial": ["README.md \u2014 Celestial", "Celestial", "<p>GitHub project: Celestial.</p><p>Technology: C++.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/celestial")],
+  "read-algo-trader--improved--copy": ["README.md \u2014 Algo Trader Improved", "Algo Trader Improved", "<p>GitHub project: Algo Trader Improved.</p><p>Technology: Python.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/algo-trader--improved--copy")],
+  "read-bekolo": ["README.md \u2014 Bekolo", "Bekolo", "<p>GitHub project: Bekolo.</p><p>Technology: HTML.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/bekolo")],
+  "read-my-repo": ["README.md \u2014 My Repo", "My Repo", "<p>GitHub project: My Repo.</p><p>Public repository on GitHub.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/my-repo")],
+  "read-uni": ["README.md \u2014 Uni", "Uni", "<p>GitHub project: Uni.</p><p>Public repository on GitHub.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/uni")],
+  "read-scholar": ["README.md \u2014 Scholar", "Scholar", "<p>GitHub project: Scholar.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/scholar")],
+  "read-data": ["README.md \u2014 Data", "Data", "<p>GitHub project: Data.</p><p>Public repository on GitHub.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/data")],
   "mk-role": [
     "MK Delivery — Experience",
     "Co-founder, MK Delivery",
@@ -2797,7 +2840,7 @@ function openReader(title, heading, html) {
 function paintFiles() {
   const main = view === "home",
     current = titles[view] || "Home",
-    parent = view === "mk" || view === "calendar" ? "projects" : null;
+    parent = view === "mk" || view.startsWith("gh-") ? "projects" : null;
   $("file-title").textContent = main
     ? "Welcome — Mujahid Ali"
     : "Files — /home/mujahid" +
@@ -2913,7 +2956,17 @@ $("shortcuts").innerHTML = shortcuts
   .join("");
 const activities = [
   ["mk-read", "MK Delivery", "store", "Project", "food delivery backend android"],
-  ["calendar-read", "Bahra Hesab", "folder", "Project", "Ethiopian calendar"],
+  ["read-algo_trader", "Algo Trader", "folder", "Project", "Python"],
+  ["read-litex-chart", "Litex Chart", "folder", "Project", "TypeScript"],
+  ["read-engulfing_data_collector", "Engulfing Data Collector", "folder", "Project", "Python"],
+  ["read-linux_download_manager", "Linux Download Manager", "folder", "Project", "Flutter"],
+  ["read-celestial", "Celestial", "folder", "Project", "C++"],
+  ["read-algo-trader--improved--copy", "Algo Trader Improved", "folder", "Project", "Python"],
+  ["read-bekolo", "Bekolo", "folder", "Project", "HTML"],
+  ["read-my-repo", "My Repo", "folder", "Project", "Repository"],
+  ["read-uni", "Uni", "folder", "Project", "Repository"],
+  ["read-scholar", "Scholar", "folder", "Project", "Repository"],
+  ["read-data", "Data", "folder", "Project", "Repository"],
   ["cv", "Résumé / CV", "doc", "PDF", "resume download"],
   ["contact", "Contact", "mail", "Profile", "email"],
   ["home", "Overview", "person", "Profile", "home about"],
@@ -3097,7 +3150,7 @@ function promptText() {
     (termDir === "classic"
       ? "~"
       : "~/" +
-        (termDir === "mk" || termDir === "calendar" ? "projects/" : "") +
+        (termDir === "mk" || termDir.startsWith("gh-") ? "projects/" : "") +
         (titles[termDir] || termDir).toLowerCase()) +
     "$"
   );
@@ -3122,7 +3175,7 @@ function directory(path) {
   for (const part of parts) {
     if (part === ".") continue;
     if (part === "..") {
-      dir = dir === "mk" || dir === "calendar" ? "projects" : "classic";
+      dir = dir === "mk" || dir.startsWith("gh-") ? "projects" : "classic";
       continue;
     }
     const row = (entries[dir] || []).find(
