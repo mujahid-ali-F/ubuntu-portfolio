@@ -1,22 +1,31 @@
 # Ubuntu Portfolio
 
-An Ubuntu-inspired interactive portfolio for Mujahid Ali, presenting projects, experience, and a resume in a desktop-style interface.
+An Ubuntu-inspired interactive portfolio for Mujahid Ali, presenting projects, experience and a résumé in a desktop-style interface.
+
+[Visit the live portfolio](https://mujahid-ali-f.github.io/ubuntu-portfolio/)
+
+## Features
+
+- Browse projects, documents, experience and education in an interactive file manager.
+- Search the portfolio with Ctrl/⌘ + K and view or download the résumé.
+- Browse public repositories fetched from GitHub in the Projects directory.
+- Switch between light and dark appearance.
 
 ## Files
 
-- `index.html` — the standalone portfolio page.
-- `Ubuntu-Portfolio-Source.zip` — an archive of the portfolio source.
+- `index.html` — the standalone portfolio page and current site source.
+- `Ubuntu-Portfolio-Source.zip` — an older source archive; it may not reflect the current site.
 
 ## Preview locally
 
-Open `index.html` in a modern browser, or serve this folder locally:
+Open `index.html` in a modern browser or serve the repository:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. Review the project links and downloadable documents after making changes.
+Visit `http://localhost:8000`. The GitHub project list requires network access and is subject to GitHub API rate limits.
 
 ## Deployment
 
-This is a static site. `index.html` can be hosted by a static web host once the repository and hosting settings are configured. This repository is private; access to the source and availability of hosting depend on the repository and hosting plan settings.
+GitHub Pages publishes the root of the `main` branch. After a commit, check the Pages deployment under Actions; the live site updates when the workflow succeeds.
