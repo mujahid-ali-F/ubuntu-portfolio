@@ -1528,6 +1528,28 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
 [data-theme="light"] .featured-card .tag, [data-theme="light"] .featured-card .more { color:#a43b13; }
 [data-theme="light"] .explore-strip button { background:#fff8f3; border-color:#d6bdb0; color:#723c2a; }
 @media (max-width:640px) { .quick-find { margin-top:4px; } .quick-find kbd { font-size:10px; } }
+
+.github-projects { margin-top:28px; border-top:1px solid #453a36; padding-top:24px; }
+.github-heading { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.github-heading h2 { color:var(--ink); font-size:18px; letter-spacing:0; margin:4px 0; }
+.github-heading p, .github-status { color:var(--mute); margin:4px 0; line-height:1.6; }
+.github-tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+.github-tools input { flex:1; min-width:160px; background:#171717; border:1px solid #55463f; color:#f7f1ef; padding:10px 12px; border-radius:8px; }
+.github-tools button { border:1px solid #685047; color:#f5c0a8; padding:10px 14px; border-radius:8px; }
+.github-tools button:hover { background:#473029; }
+.repo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; }
+.repo-card { display:flex; flex-direction:column; gap:10px; min-height:165px; padding:17px; background:linear-gradient(145deg,#2c2523,#211d1d); border:1px solid #514039; border-radius:12px; color:var(--ink); text-decoration:none; transition:transform .18s ease,border-color .18s ease; }
+.repo-card:hover { transform:translateY(-3px); border-color:#f09a71; }
+.repo-card strong { font-size:14px; color:#fff; overflow-wrap:anywhere; }
+.repo-card p { line-height:1.6; color:#c9c2be; margin:0; }
+.repo-card small { margin-top:auto; color:#f5ad8c; }
+[data-theme="light"] .github-tools input { background:#fff; color:#32251f; border-color:#c9aea0; }
+[data-theme="light"] .github-tools button { color:#853c20; border-color:#c9aea0; }
+[data-theme="light"] .repo-card { background:#fffaf7; border-color:#d9c1b5; }
+[data-theme="light"] .repo-card strong { color:#30221d; }
+[data-theme="light"] .repo-card p { color:#584a44; }
+[data-theme="light"] .repo-card small { color:#993b17; }
+@media(prefers-reduced-motion:reduce) { .repo-card { transition:none; } }
 </style>
     
     
@@ -2571,6 +2593,48 @@ function Overview() {
   );
 }
 
+function GithubProjects() {
+  const [repos, setRepos] = React.useState([]);
+  const [query, setQuery] = React.useState("");
+  const [status, setStatus] = React.useState("loading");
+  const [refresh, setRefresh] = React.useState(0);
+  React.useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      setStatus("loading");
+      try {
+        let all = [], page = 1, batch;
+        do {
+          const response = await fetch("https://api.github.com/users/mujahid-ali-F/repos?per_page=100&sort=updated&page=" + page, { signal: controller.signal });
+          if (!response.ok) throw new Error("GitHub request failed");
+          batch = await response.json();
+          if (!Array.isArray(batch)) throw new Error("Unexpected GitHub response");
+          all = all.concat(batch); page++;
+        } while (batch.length === 100 && page <= 10);
+        if (!controller.signal.aborted) { setRepos(all); setStatus("ready"); }
+      } catch (error) { if (!controller.signal.aborted) setStatus("error"); }
+    }
+    load();
+    return () => controller.abort();
+  }, [refresh]);
+  const filtered = repos.filter(repo => [repo.name, repo.description, repo.language, ...(repo.topics || [])].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+  return h("section", { className:"github-projects", "aria-labelledby":"github-projects-title" },
+    h("div", {className:"github-heading"}, h("div", null,
+      h("span", {className:"section-label"}, "LIVE FROM GITHUB"),
+      h("h2", {id:"github-projects-title"}, "Explore my repositories"),
+      h("p", null, "Public projects update automatically from GitHub.")),
+      h("a", {href:"https://github.com/mujahid-ali-F?tab=repositories", target:"_blank", rel:"noopener noreferrer", className:"action"}, "View GitHub ↗")),
+    h("div", {className:"github-tools"},
+      h("input", {type:"search", placeholder:"Filter by name or technology", "aria-label":"Filter GitHub repositories", value:query, onChange:e=>setQuery(e.target.value)}),
+      h("button", {type:"button", onClick:()=>setRefresh(value=>value+1)}, "↻ Refresh")),
+    h("p", {className:"github-status", role:"status"}, status === "loading" ? "Loading public repositories…" : status === "error" ? "GitHub is unavailable right now. Your curated projects above are still available; try Refresh." : filtered.length + (filtered.length === 1 ? " public repository" : " public repositories") + (query ? " found" : "")),
+    h("div", {className:"repo-grid"}, filtered.map(repo => h("a", {
+      key:repo.id, className:"repo-card", href:"https://github.com/mujahid-ali-F/" + encodeURIComponent(repo.name), target:"_blank", rel:"noopener noreferrer"
+    }, h("span", {className:"tag"}, repo.fork ? "⑂ FORK" : "◈ REPOSITORY"), h("strong", null, repo.name),
+      h("p", null, repo.description || "Explore this project on GitHub."),
+      h("small", null, [repo.language, repo.archived ? "Archived" : null, "Open on GitHub ↗"].filter(Boolean).join("  ·  ")))))
+  );
+}
 function DirectoryView({ directory, list }) {
   const items = entries[directory];
   const colors = {
@@ -2636,6 +2700,7 @@ function DirectoryView({ directory, list }) {
           { className: "empty" },
           directory === "trash" ? "Trash is empty." : "This folder is empty.",
         ),
+    directory === "projects" && h(GithubProjects),
   );
 }
 </script>
