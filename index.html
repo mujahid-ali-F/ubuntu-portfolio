@@ -1550,6 +1550,42 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
 [data-theme="light"] .repo-card p { color:#584a44; }
 [data-theme="light"] .repo-card small { color:#993b17; }
 @media(prefers-reduced-motion:reduce) { .repo-card { transition:none; } }
+
+/* Refined portfolio presentation */
+.overview { max-width: 930px; padding: 22px 26px 36px; }
+.profile-modes { position:static; display:flex; width:max-content; margin:0 0 12px auto; opacity:1; }
+.profile-modes button { padding:6px 12px; border-radius:5px; }
+.profile-modes button[aria-pressed="true"] { background:#463029; color:#ffd4c0; }
+.quick-find { min-height:42px; margin-bottom:14px; padding:9px 14px; border-radius:10px; }
+.hero { display:block; min-height:0 !important; padding:25px 26px; border-radius:16px; background:radial-gradient(circle at 88% 12%,#693b2a 0%,transparent 38%), linear-gradient(125deg,#2e211e,#1d1b20 70%); box-shadow:inset 0 1px 0 #ffffff12, 0 14px 30px #0003; }
+.hero::before { background:#ea78501a; width:220px; height:220px; }
+.hero-top { margin:0 0 12px !important; }
+.hero-body { min-height:0 !important; gap:22px; }
+.hero h1 { font-family:system-ui,sans-serif; font-size:clamp(28px,3.2vw,40px); line-height:1.12; letter-spacing:-.045em; margin-bottom:8px; }
+.hero h2 { color:#ffae87; font-family:system-ui,sans-serif; font-size:clamp(15px,1.55vw,19px); line-height:1.45; margin-bottom:10px; }
+.hero .intro { font-size:12px; line-height:1.75; max-width:57ch; margin-bottom:15px; color:#e3dcd8; }
+.hero .portrait { width:clamp(120px,14vw,150px); height:clamp(120px,14vw,150px); border:2px solid #f4c1a4; border-radius:18px; box-shadow:0 0 0 5px #f2a47a20, 0 14px 30px #0005; }
+.hero .action { min-height:39px; padding:8px 12px; }
+.action.main { background:#e05b2d; border-color:#ee784d; }
+.action.main:hover { background:#f06b3a; }
+.explore-strip { margin:12px 0 25px; }
+.glance { margin:25px 0; }
+.glance h3, .featured-heading h3 { font-family:system-ui,sans-serif; font-size:21px; letter-spacing:-.025em; }
+.card { background:linear-gradient(145deg,#262222,#1b1a1c); border-color:#493c37; padding:17px; }
+.card h4 { color:#fff; font-size:13px; }
+.card p { font-size:12px; line-height:1.65; }
+.featured-card { background:radial-gradient(circle at 100% 0%,#6a372c77,transparent 55%),linear-gradient(145deg,#2b2422,#1d1b1e); min-height:190px; }
+.featured-card:nth-child(2) { background:radial-gradient(circle at 100% 0%,#265c5b88,transparent 55%),linear-gradient(145deg,#222929,#1b1d1f); }
+.featured-card:nth-child(3) { background:radial-gradient(circle at 100% 0%,#513d7988,transparent 55%),linear-gradient(145deg,#292331,#1b1b20); }
+.featured-card strong { font-family:system-ui,sans-serif; font-size:17px; }
+.featured-card .summary { font-size:12px; }
+.section-label { font-weight:700; letter-spacing:.15em; }
+[data-theme="light"] .card { background:#fffaf7; border-color:#dbc9bf; }
+[data-theme="light"] .card h4 { color:#30221d; }
+[data-theme="light"] .card p { color:#584a44; }
+[data-theme="light"] .featured-card { background:#fff8f3; }
+[data-theme="light"] .profile-modes button[aria-pressed="true"] { background:#f2d3c4; color:#72331a; }
+@media(max-width:700px) { .overview { padding:16px 15px 30px; } .hero { padding:20px; } .hero h1 { font-size:29px; } .hero-body { gap:16px; } .hero .actions { grid-template-columns:repeat(2,minmax(0,1fr)); } .hero .action { padding:9px; text-align:center; } .cards { grid-template-columns:1fr; } .featured-card { min-height:145px; } .explore-strip { gap:7px; } }
 </style>
     
     
@@ -2478,11 +2514,11 @@ function Overview() {
           { className: "story" },
           h("p", { className: "hello" }, "Hello, I’m"),
           h("h1", null, displayName),
-          h("h2", null, "Flutter Android Development · Full-Stack Web Development"),
+          h("h2", null, "Flutter developer · Full-stack web developer"),
           h(
             "p",
             { className: "intro" },
-            "I co-founded MK Delivery to connect restaurants in Mekelle with local customers. I work on backend systems and data flow while studying Computer Science at University of the People.",
+            "I build practical apps that connect people and solve real problems. As a co-founder of MK Delivery, I work on the systems and data behind food delivery in Mekelle.",
           ),
           h(
             "div",
@@ -2539,7 +2575,7 @@ function Overview() {
       h(
         "div",
         { className: "glance-heading" },
-        h("h3", null, "What I can bring to your team"),
+        h("h3", null, "What I bring to the table"),
         h("small", null, "profile_summary.md"),
       ),
       h(
@@ -2621,8 +2657,8 @@ function GithubProjects() {
   return h("section", { className:"github-projects", "aria-labelledby":"github-projects-title" },
     h("div", {className:"github-heading"}, h("div", null,
       h("span", {className:"section-label"}, "LIVE FROM GITHUB"),
-      h("h2", {id:"github-projects-title"}, "Explore my repositories"),
-      h("p", null, "Public projects update automatically from GitHub.")),
+      h("h2", {id:"github-projects-title"}, "More from my GitHub"),
+      h("p", null, "Public repositories update automatically. Search by name or technology.")),
       h("a", {href:"https://github.com/mujahid-ali-F?tab=repositories", target:"_blank", rel:"noopener noreferrer", className:"action"}, "View GitHub ↗")),
     h("div", {className:"github-tools"},
       h("input", {type:"search", placeholder:"Filter by name or technology", "aria-label":"Filter GitHub repositories", value:query, onChange:e=>setQuery(e.target.value)}),
