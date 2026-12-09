@@ -1586,6 +1586,33 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
 [data-theme="light"] .featured-card { background:#fff8f3; }
 [data-theme="light"] .profile-modes button[aria-pressed="true"] { background:#f2d3c4; color:#72331a; }
 @media(max-width:700px) { .overview { padding:16px 15px 30px; } .hero { padding:20px; } .hero h1 { font-size:29px; } .hero-body { gap:16px; } .hero .actions { grid-template-columns:repeat(2,minmax(0,1fr)); } .hero .action { padding:9px; text-align:center; } .cards { grid-template-columns:1fr; } .featured-card { min-height:145px; } .explore-strip { gap:7px; } }
+
+/* Light theme: pair text colors with their actual surfaces. */
+[data-theme="light"] .hero h1 { color:#192032; }
+[data-theme="light"] .hero .hello { color:#596273; }
+[data-theme="light"] .hero h2 { color:#9d3e1b; }
+[data-theme="light"] .hero .intro { color:#3f4653; }
+[data-theme="light"] .hero .availability { background:#fff0e8; border-color:#e2b09a; color:#8c3414; }
+[data-theme="light"] #places button { color:#344054; }
+[data-theme="light"] #places button:hover { background:#e0e4ea; }
+[data-theme="light"] #places button.active { color:#fff; background:#c94719; }
+[data-theme="light"] .toolbar .seg, [data-theme="light"] #breadcrumbs { background:#e5e7eb; border-color:#cbd1d9; color:#263244; }
+[data-theme="light"] #breadcrumbs button, [data-theme="light"] .toolbar button { color:#263244; }
+[data-theme="light"] .toolbar button.active { background:#c94719; color:#fff; }
+[data-theme="light"] .toolbar button:disabled { color:#687487; opacity:.55; }
+[data-theme="light"] .action:not(.main), [data-theme="light"] .reader-page a.action:not(.main) { background:#fff; border-color:#b8c0ca; color:#202b3c; }
+[data-theme="light"] .action:not(.main):hover { background:#e9edf2; }
+[data-theme="light"] .action.main { color:#fff; background:#b93e14; border-color:#b93e14; }
+[data-theme="light"] .profile-modes { background:#e7e9ec; border-color:#c4cbd4; color:#293447; }
+[data-theme="light"] .profile-modes button { color:#293447; }
+[data-theme="light"] .profile-modes button[aria-pressed="true"] { color:#713018; }
+[data-theme="light"] .board h2, [data-theme="light"] .section-label { color:#8e3c1e; }
+[data-theme="light"] .entry:hover, [data-theme="light"] .entry:focus-visible { background:#e6d6ce; border-color:#b77c60; }
+[data-theme="light"] .classic-prompt { background:#fffaf7; border-color:#dbc9bf; }
+[data-theme="light"] .classic-prompt p { color:#536073; }
+[data-theme="light"] .glance-heading > small { color:#5d6674; }
+[data-theme="light"] .controls button { background:#d4d9df; color:#273447; }
+[data-theme="light"] .controls button.close { background:#bd3f19; color:#fff; }
 </style>
     
     
