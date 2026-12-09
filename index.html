@@ -1507,6 +1507,27 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
 .featured-card .more { color:#f3a17e; font-weight:700; margin-top:auto; }
 @media(max-width:700px) { .featured-grid { grid-template-columns:1fr; } .featured-card { min-height:0; } }
 @media(prefers-reduced-motion:reduce) { .featured-card { transition:none; } }
+
+/* Portfolio discovery and polish */
+.profile-modes { opacity: 1; }
+.quick-find { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:12px 15px; margin:0 0 16px; border:1px solid #50413e; border-radius:11px; background:#262120; color:#ddd; text-align:left; }
+.quick-find:hover { border-color:#f29a73; background:#302623; }
+.quick-find strong { color:#fff; } .quick-find kbd { color:#f6b79a; font:inherit; white-space:nowrap; border:1px solid #685049; border-radius:5px; padding:3px 7px; }
+.hero { background:radial-gradient(circle at 90% 10%,#503025 0,transparent 42%),linear-gradient(135deg,#2b201d,#1c1a1c); border-color:#704a3b; }
+.featured-card { box-shadow:0 8px 20px #0002; }
+.featured-card:focus-visible { outline:2px solid #ffb18f; outline-offset:3px; }
+.explore-strip { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; }
+.explore-strip button { border:1px solid #51413b; background:#292321; color:#f4d3c4; border-radius:999px; padding:8px 12px; }
+.explore-strip button:hover { border-color:#e9946f; background:#3a2924; }
+[data-theme="light"] .quick-find { background:#fff8f3; color:#4c3b34; border-color:#d9c4b9; }
+[data-theme="light"] .quick-find strong { color:#392b27; }
+[data-theme="light"] .quick-find kbd { color:#8c3618; border-color:#d3b5a7; }
+[data-theme="light"] .featured-card { background:#fff8f3; border-color:#dbc7bd; }
+[data-theme="light"] .featured-card strong { color:#33221c; }
+[data-theme="light"] .featured-card .summary { color:#544941; }
+[data-theme="light"] .featured-card .tag, [data-theme="light"] .featured-card .more { color:#a43b13; }
+[data-theme="light"] .explore-strip button { background:#fff8f3; border-color:#d6bdb0; color:#723c2a; }
+@media (max-width:640px) { .quick-find { margin-top:4px; } .quick-find kbd { font-size:10px; } }
 </style>
     
     
@@ -2409,6 +2430,10 @@ function Overview() {
       h("button", { "data-action": "home", "aria-pressed": true }, "Overview"),
       h("button", { "data-action": "classic", "aria-pressed": false }, "Files"),
     ),
+    h("button", { type: "button", className: "quick-find", "data-quick-find": "", "aria-label": "Search projects, documents and apps" },
+      h("span", null, h("strong", null, "⌕  Search my portfolio"), "  — projects, CV & more"),
+      h("kbd", null, "Ctrl / ⌘ K")
+    ),
     h(
       "article",
       { className: "hero" },
@@ -2478,6 +2503,13 @@ function Overview() {
         }),
       ),
     ),
+    h("div", { className: "explore-strip", "aria-label": "Explore portfolio" },
+      h("button", { type: "button", "data-action": "projects" }, "↗ Projects"),
+      h("button", { type: "button", "data-action": "experience" }, "◷ Experience"),
+      h("button", { type: "button", "data-action": "education" }, "◇ Education"),
+      h("button", { type: "button", "data-action": "credentials" }, "▤ Credentials"),
+      h("button", { type: "button", "data-action": "terminal" }, ">_ Terminal")
+    ),
     h(
       "section",
       { className: "glance" },
@@ -2512,9 +2544,9 @@ function Overview() {
       ),
       h("div", { className: "featured-grid" },
         [
-          ["mk", "Flutter · Firebase", "MK Delivery", "A food delivery app connecting local restaurants and customers in Mekelle."],
-          ["gh-linux_download_manager", "Flutter · Linux", "Linux Download Manager", "A desktop download manager built with Flutter and Riverpod."],
-          ["gh-litex-chart", "TypeScript · Charts", "Litex Chart", "A charting interface built with Vite, Lightweight Charts and Konva."]
+          ["mk-read", "Flutter · Firebase", "MK Delivery", "A food delivery app connecting local restaurants and customers in Mekelle."],
+          ["read-linux_download_manager", "Flutter · Linux", "Linux Download Manager", "A desktop download manager built with Flutter and Riverpod."],
+          ["read-litex-chart", "TypeScript · Charts", "Litex Chart", "A charting interface built with Vite, Lightweight Charts and Konva."]
         ].map(([to, tag, title, summary]) => h("button", { type: "button", className: "featured-card", "data-action": to, key: to },
           h("span", { className: "tag" }, tag), h("strong", null, title),
           h("span", { className: "summary" }, summary), h("span", { className: "more" }, "Explore project →")
@@ -3062,6 +3094,11 @@ $("list").onclick = () => {
 $("back").onclick = () => travel(-1);
 $("forward").onclick = () => travel(1);
 document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-quick-find]")) {
+    if ($("launcher").hidden) toggleLauncher();
+    else $("activity-search").focus();
+    return;
+  }
   const link = event.target.closest("a[href]:not([download]):not([data-original])");
   if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     const id = Object.keys(pdfPreviews).find(key => fileAssets[key].url === link.getAttribute("href"));
