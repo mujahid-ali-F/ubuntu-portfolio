@@ -1688,6 +1688,46 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
 [data-theme="light"] #desktop-menu { background:#fff; color:#192032; border-color:#cbd1d9; box-shadow:0 12px 32px #0003; }
 [data-theme="light"] #desktop-menu button:hover,[data-theme="light"] #desktop-menu button:focus-visible { background:#f3dfd6; }
 @media(max-width:640px) { .window,.overlay { left:0!important; top:0!important; width:100%!important; height:100%!important; min-width:0; min-height:0; max-width:100%; max-height:100%; resize:none; border-radius:0; } }
+/* Desktop surfaces share the available bounds between the shell bars. */
+#shortcuts { inset:8px; display:block; max-height:none; overflow:visible; pointer-events:none; z-index:2; }
+#shortcuts .shortcut { position:absolute; left:0; top:0; width:84px; height:76px; min-height:0; padding:4px; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; transition:background-color .14s,box-shadow .14s; }
+#shortcuts .shortcut.dragging { cursor:grabbing; z-index:2; background:#79516b55; box-shadow:0 5px 14px #0004; }
+.conky { width:min(292px,calc(100% - 24px)); height:auto; }
+.portfolio-stats > div { display:flex; flex-direction:column; gap:6px; padding:8px; }
+.portfolio-stats dt { flex:1; overflow-wrap:anywhere; }
+.portfolio-stats dd { margin:0; font-size:clamp(13px,2vw,17px); overflow-wrap:anywhere; }
+#snapshot-panel .conky { position:static; display:block; width:100%; border:0; box-shadow:none; background:transparent; padding:0; }
+.system .panel-popover,#network-panel { max-width:calc(100vw - 16px); top:calc(100% + 4px); box-sizing:border-box; }
+#network-panel { width:min(356px,calc(100vw - 16px)); align-items:stretch; }
+#network-panel .quick-foot { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; white-space:normal; line-height:1.4; }
+#network-panel .quick-foot button { display:grid; place-items:center; width:36px; height:36px; padding:0; transition:background-color .15s,transform .15s; }
+#power-toggle:is(:hover,:focus-visible) { background:#e9542030; transform:translateY(-1px); }
+#network-panel .sliders input { cursor:pointer; min-height:20px; margin:2px 0 8px; }
+#network-panel .sliders input:last-child { margin-bottom:0; }
+#network-panel .sliders output { font-variant-numeric:tabular-nums; }
+.system-right button svg,.quick-foot svg { width:16px; height:16px; display:block; }
+#desktop-menu { max-height:calc(100% - 8px); overflow-y:auto; }
+#desktop-menu [role=menuitemcheckbox]::after { content:""; float:right; width:1em; }
+#desktop-menu [aria-checked=true]::after { content:"✓"; }
+:where(button,a,input,[tabindex]):focus-visible { outline:2px solid #ea814d; outline-offset:-2px; }
+.titlebar strong,#breadcrumbs { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.titlebar .controls { flex:none; margin-left:auto; }
+#tasks { min-width:0; overflow-x:auto; scrollbar-width:none; }
+.window { max-width:100%; max-height:100%; }
+#power-dialog { width:min(360px,calc(100% - 32px)); color:var(--ink); background:var(--surface); border:1px solid var(--edge); border-radius:16px; padding:24px; text-align:center; margin:auto; }
+#power-dialog::backdrop { background:#110d13a8; }
+#power-dialog h2 { margin:10px 0; font-size:22px; }
+#power-dialog p { margin:8px 0 20px; color:var(--soft); }
+#power-dialog .actions { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+#power-dialog button { border-radius:8px; padding:9px 12px; background:var(--tile); color:inherit; }
+#power-dialog button:hover { filter:brightness(1.15); }
+#power-dialog #power-confirm { background:#ad421e; color:white; }
+#power-dialog.session { inset:0; width:100%; height:100%; max-width:none; max-height:none; border:0; border-radius:0; background:#110d13; color:white; display:grid; place-content:center; }
+#power-dialog.session.off { background:#080808; }
+#power-dialog.session .indicator { display:block; width:28px; height:28px; margin:18px auto; border:3px solid #ffffff30; border-top-color:#ef875f; border-radius:50%; animation:session-spin .8s linear infinite; }
+@keyframes session-spin { to { transform:rotate(1turn); } }
+@media (max-width:380px) { .system-name { display:none; } #network-panel .radio-card,#network-panel #wifi-switch { padding:8px; gap:6px; } }
+@media (prefers-reduced-motion:reduce) { #power-dialog.session .indicator { animation:none; } #shortcuts .shortcut,#power-toggle { transition:none; } }
 </style>
     
     
@@ -1703,11 +1743,11 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
       ><span class="system-name">Ubuntu 24.04 LTS</span
       ><span class="system-right"
         ><button id="calendar-toggle" type="button" aria-label="Open calendar" aria-controls="calendar-panel" aria-expanded="false"><time id="clock"></time></button
-        ><button id="notifications-toggle" type="button" aria-label="Portfolio notifications" aria-controls="notification-panel" aria-expanded="false"><span data-icon="activity" aria-hidden="true"></span><span id="notification-count" aria-live="polite"></span></button
+        ><button id="snapshot-toggle" type="button" aria-label="Portfolio snapshot" aria-expanded="false" aria-controls="snapshot-panel" title="Portfolio snapshot"><span data-icon="folder"></span></button><button id="notifications-toggle" type="button" aria-label="Portfolio notifications" aria-controls="notification-panel" aria-expanded="false"><span data-icon="activity" aria-hidden="true"></span><span id="notification-count" aria-live="polite"></span></button
         ><button class="signals" id="network-toggle" type="button"
           aria-label="Portfolio quick settings (simulated)" aria-controls="network-panel" aria-expanded="false" title="Simulated controls; your device is unaffected">
           <span data-icon="wifi"></span><span data-icon="volume"></span>
-          <i class="online" aria-hidden="true"></i>
+          <span data-icon="battery" aria-hidden="true"></span><i class="online" aria-hidden="true"></i>
         </button></span>
       <section id="network-panel" aria-label="Quick settings" hidden>
         <div class="radio-row">
@@ -1717,8 +1757,9 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
         <div class="appearance-card"><div class="quick-line"><span id="appearance-icon" class="tile-icon" data-icon="monitor"></span><span><b>Appearance</b><small id="theme-caption"></small></span></div><div class="theme-options"><button data-theme-choice="system" aria-pressed="true"><span data-icon="monitor" aria-hidden="true"></span> System</button><button data-theme-choice="light" aria-pressed="false"><span data-icon="sun" aria-hidden="true"></span> Light</button><button data-theme-choice="dark" aria-pressed="false"><span data-icon="moon" aria-hidden="true"></span> Dark</button></div></div>
         <button class="settings-link quick-line" id="open-settings"><span class="tile-icon" data-icon="settings"></span><span><b>Settings</b><small>Background, accent and appearance</small></span><span class="open-label">Open</span></button>
         <div class="sliders"><label for="volume"><span data-icon="volume"></span>Volume<output id="volume-value">80%</output></label><input id="volume" type="range" min="0" max="100" value="80"><label for="brightness"><span data-icon="sun"></span>Brightness<output id="brightness-value">100%</output></label><input id="brightness" type="range" min="20" max="100" value="100"></div>
-        <footer class="quick-foot"><span>Simulated controls · your device is unaffected</span><button id="dismiss-quick" aria-label="Close quick settings">×</button></footer>
+        <footer class="quick-foot"><span>Simulated controls · your device is unaffected</span><button id="power-toggle" type="button" aria-label="Power Off" title="Power Off" aria-haspopup="dialog"><span data-icon="power"></span></button></footer>
       </section>
+      <section id="snapshot-panel" class="panel-popover" aria-label="Portfolio snapshot" hidden></section>
       <section id="calendar-panel" class="panel-popover" aria-label="Calendar" hidden>
         <header class="popover-heading"><button id="calendar-prev" type="button" aria-label="Previous month">‹</button><strong id="calendar-month"></strong><button id="calendar-next" type="button" aria-label="Next month">›</button></header>
         <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Current month"></div>
@@ -1732,6 +1773,10 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
     </header>
     <div id="desktop" tabindex="0" aria-label="Ubuntu-inspired portfolio desktop">
       <nav id="desktop-menu" role="menu" aria-label="Desktop options" hidden>
+        <button type="button" role="menuitem" data-desktop-action="arrange">Arrange Icons</button>
+        <button type="button" role="menuitemcheckbox" aria-checked="false" data-desktop-action="auto">Auto Arrange Icons</button>
+        <button type="button" role="menuitemcheckbox" aria-checked="false" data-desktop-action="snap">Snap to Grid</button>
+        <button type="button" role="menuitem" data-desktop-action="reset">Reset Icon Positions</button>
         <button type="button" role="menuitem" data-desktop-action="terminal">Open Terminal</button>
         <button type="button" role="menuitem" data-desktop-action="wallpaper">Change Background</button>
         <button type="button" role="menuitem" data-desktop-action="settings">Display Settings</button>
@@ -1887,6 +1932,12 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
       </button>
       <div id="tasks"></div>
     </footer>
+    <dialog id="power-dialog" aria-label="Portfolio session power">
+      <section id="power-options"><span data-icon="power"></span><h2>Power Off?</h2><p>End this portfolio session or restart the desktop.</p>
+        <div class="actions"><button id="power-cancel" autofocus>Cancel</button><button id="power-restart">Restart</button><button id="power-confirm">Power Off</button></div>
+      </section>
+      <section id="power-status" hidden><h2 id="power-label" tabindex="-1" aria-live="polite"></h2><span class="indicator" id="power-spinner" aria-hidden="true"></span><button id="power-on" hidden>Power On</button></section>
+    </dialog>
     <noscript
       ><article>
         <h1>Mujahid Ali Fedlelmewla</h1>
@@ -2299,6 +2350,8 @@ const icons = {
   grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  power: '<path d="M12 2v10M7 5a9 9 0 1 0 10 0"/>',
+  battery: '<rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M5 9v6m3-6v6m3-6v6"/>',
   bluetooth: '<path d="m6 7 12 10-6 5V2l6 5L6 17"/>',
   wifi: '<path d="M2 8c6-5 14-5 20 0M5 12c4-4 10-4 14 0m-11 4c2.5-2 5.5-2 8 0"/><circle cx="12" cy="20" r=".7"/>',
   volume:
@@ -3080,7 +3133,7 @@ $("open-settings").onclick = () => {
   showWindow("settings");
   if (window.innerWidth < 900) setNetworkOpen(false);
 };
-$("dismiss-quick").onclick = () => { setNetworkOpen(false); networkToggle.focus(); };
+
 for (const section of document.querySelectorAll("[data-section]")) {
   section.onclick = () => {
     for (const item of document.querySelectorAll("[data-section]")) {
@@ -3390,6 +3443,8 @@ function toggleLauncher() {
   const show = $("launcher").hidden;
   $("launcher").hidden = !show;
   if (show) {
+    closeHeaderPopovers();
+    desktopMenu.hidden = true;
     launcherTrigger = document.activeElement;
     $("activity-search").value = "";
     renderActivities();
@@ -3436,6 +3491,7 @@ $("shortcuts").innerHTML = shortcuts
     ),
   )
   .join("");
+Array.from($("shortcuts").children).forEach((item,index) => { item.dataset.shortcut = shortcuts[index][0]; });
 const activities = [
   ["mk-read", "MK Delivery", "store", "Project", "food delivery backend android"],
   ["read-algo_trader", "Algo Trader", "folder", "Project", "Python"],
@@ -3529,6 +3585,8 @@ const lockScreen = $("lock-screen");
 let lockReturnFocus = null;
 const desktopView = $("desktop");
 function openDesktopMenu(x, y) {
+  closeHeaderPopovers();
+  closeLauncher();
   desktopMenu.hidden = false;
   const bounds = desktopView.getBoundingClientRect();
   desktopMenu.style.left = Math.max(4, Math.min(bounds.width - desktopMenu.offsetWidth - 4, x - bounds.left)) + "px";
@@ -3536,7 +3594,7 @@ function openDesktopMenu(x, y) {
   desktopMenu.querySelector("button")?.focus();
 }
 desktopView.addEventListener("contextmenu", event => {
-  if (event.target.closest(".window,#shortcuts,.conky,#desktop-menu")) return;
+  if (event.target.closest(".window,.conky,#desktop-menu,#lock-screen")) return;
   event.preventDefault();
   openDesktopMenu(event.clientX, event.clientY);
 });
@@ -4027,6 +4085,7 @@ function setPopover(id, open) {
   toggle.setAttribute("aria-expanded", String(open));
 }
 function closeHeaderPopovers(except = "") {
+  if (!$("snapshot-panel").hidden) setSnapshotOpen(false);
   for (const id of ["calendar-panel", "notification-panel"]) if (id !== except) setPopover(id, false);
   if (except !== "network-panel") setNetworkOpen(false);
 }
@@ -4206,6 +4265,202 @@ paintFiles();
 paintTasks();
 clock();
 wallpaper();
+
+// Position each open surface against its own trigger, including at narrow widths.
+const snapshotWidget = document.querySelector(".conky");
+const snapshotHome = document.createComment("desktop snapshot");
+snapshotWidget.before(snapshotHome);
+function setSnapshotOpen(open) {
+  $("snapshot-panel").hidden = !open;
+  $("snapshot-toggle").setAttribute("aria-expanded", String(open));
+  if (open) $("snapshot-panel").append(snapshotWidget);
+  else snapshotHome.after(snapshotWidget);
+}
+$("snapshot-toggle").onclick = () => {
+  const open = $("snapshot-panel").hidden;
+  closeHeaderPopovers();
+  setSnapshotOpen(open);
+};
+function anchorPanels() {
+  for (const trigger of document.querySelectorAll(".system-right [aria-controls]")) {
+    const panel = $(trigger.getAttribute("aria-controls"));
+    if (panel.hidden) continue;
+    const header = panel.offsetParent.getBoundingClientRect();
+    const right = trigger.getBoundingClientRect().right - header.left;
+    panel.style.left = Math.max(8, Math.min(header.width - panel.offsetWidth - 8, right - panel.offsetWidth)) + "px";
+    panel.style.right = "auto";
+  }
+}
+document.addEventListener("click", event => {
+  if (!event.target.closest("#snapshot-panel,#snapshot-toggle") && !$("snapshot-panel").hidden) setSnapshotOpen(false);
+  anchorPanels();
+});
+window.addEventListener("resize", anchorPanels);
+const powerDialog = $("power-dialog");
+$("power-toggle").onclick = () => {
+  setNetworkOpen(false);
+  powerDialog.showModal();
+  $("power-cancel").focus();
+};
+function closePower() {
+  powerDialog.close();
+  powerDialog.className = "";
+  $("power-options").hidden = false;
+  $("power-status").hidden = true;
+  networkToggle.focus();
+}
+function runPower(boot) {
+  powerDialog.className = "session";
+  $("power-options").hidden = true;
+  $("power-status").hidden = false;
+  $("power-label").textContent = boot ? "Starting Ubuntu…" : "Powering off…";
+  $("power-label").focus();
+  $("power-spinner").hidden = false;
+  $("power-on").hidden = true;
+  setTimeout(() => {
+    if (boot) { closePower(); return; }
+    powerDialog.classList.add("off");
+    $("power-label").textContent = "Session powered off";
+    $("power-spinner").hidden = true;
+    $("power-on").hidden = false;
+    $("power-on").focus();
+  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 120 : 1100);
+}
+$("power-cancel").onclick = closePower;
+$("power-confirm").onclick = () => runPower(false);
+$("power-restart").onclick = $("power-on").onclick = () => runPower(true);
+powerDialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  if (!powerDialog.classList.contains("session")) closePower();
+});
+document.addEventListener("keydown", event => {
+  if (powerDialog.open) { event.stopImmediatePropagation(); return; }
+  if (event.key === "Escape" && !$("snapshot-panel").hidden) {
+    event.stopImmediatePropagation();
+    setSnapshotOpen(false);
+    $("snapshot-toggle").focus();
+  }
+}, true);
+
+const iconArea = $("shortcuts");
+const iconKey = "portfolio.desktop-icons.v1";
+let layout = { positions:{}, auto:false, snap:false };
+try {
+  const saved = JSON.parse(localStorage.getItem(iconKey));
+  if (saved?.positions && typeof saved.positions === "object")
+    layout = { positions:saved.positions, auto:saved.auto === true, snap:saved.snap === true };
+} catch { /* Use session defaults when storage is unavailable. */ }
+function saveIcons() {
+  try { localStorage.setItem(iconKey, JSON.stringify(layout)); } catch { /* Session-only layout. */ }
+}
+function boundIcon(item, x, y) {
+  return {
+    x:Math.max(0, Math.min(iconArea.clientWidth - item.offsetWidth, Math.round(x))),
+    y:Math.max(0, Math.min(iconArea.clientHeight - item.offsetHeight, Math.round(y)))
+  };
+}
+function putIcon(item, point) {
+  item.style.transform = 'translate(' + point.x + 'px,' + point.y + 'px)';
+}
+function layoutIcons(arrange = false) {
+  const used = [];
+  const items = Array.from(iconArea.children);
+  const preferred = item => layout.positions[item.dataset.shortcut];
+  // Allocate saved shortcuts first, so new applications take the next free cell.
+  if (!arrange && !layout.auto) items.sort((a,b) => Number(!!preferred(b)) - Number(!!preferred(a)));
+  for (const item of items) {
+    const saved = preferred(item);
+    let point;
+    const width = item.offsetWidth, height = item.offsetHeight;
+    const fits = p => used.every(q => Math.abs(q.x - p.x) >= width || Math.abs(q.y - p.y) >= height);
+    if (!arrange && !layout.auto && Number.isFinite(saved?.x) && Number.isFinite(saved?.y))
+      point = boundIcon(item, saved.x, saved.y);
+    if (!point || !fits(point)) {
+      let free;
+      for (let x = 0; x + width <= iconArea.clientWidth && !free; x += width + 4)
+        for (let y = 0; y + height <= iconArea.clientHeight; y += height + 4) {
+          if (fits({x,y})) { free = {x,y}; break; }
+        }
+      point = free || point || {x:0,y:0};
+    }
+    putIcon(item, point);
+    used.push(point);
+    if (!saved || arrange) layout.positions[item.dataset.shortcut] = point;
+  }
+  for (const mode of ["auto","snap"])
+    desktopMenu.querySelector('[data-desktop-action="' + mode + '"]').setAttribute("aria-checked", String(layout[mode]));
+}
+let moving = null, suppressClick = null;
+iconArea.addEventListener("dragstart", event => event.preventDefault());
+iconArea.addEventListener("pointerdown", event => {
+  const item = event.target.closest(".shortcut");
+  if (!item || event.button !== 0 || !event.isPrimary) return;
+  suppressClick = null;
+  const rect = item.getBoundingClientRect(), area = iconArea.getBoundingClientRect();
+  moving = { item, id:event.pointerId, startX:event.clientX, startY:event.clientY, x:rect.left-area.left, y:rect.top-area.top };
+  item.setPointerCapture(event.pointerId);
+});
+iconArea.addEventListener("pointermove", event => {
+  if (event.pointerId !== moving?.id) return;
+  const dx = event.clientX-moving.startX, dy = event.clientY-moving.startY;
+  if (!moving.point && Math.hypot(dx,dy) < 6) return;
+  moving.point = boundIcon(moving.item, moving.x+dx, moving.y+dy);
+  moving.item.classList.add("dragging");
+  putIcon(moving.item, moving.point);
+});
+function finishMove(event) {
+  if (event.pointerId !== moving?.id) return;
+  const {item, point, x, y} = moving;
+  moving = null;
+  item.classList.remove("dragging");
+  if (!point) return;
+  suppressClick = item;
+  if (event.type !== "pointerup") { putIcon(item,{x,y}); return; }
+  layout.auto = false;
+  const drop = layout.snap ? boundIcon(item, Math.round(point.x/16)*16, Math.round(point.y/16)*16) : point;
+  layout.positions[item.dataset.shortcut] = drop;
+  putIcon(item, drop);
+  desktopMenu.querySelector('[data-desktop-action="auto"]').setAttribute("aria-checked","false");
+  saveIcons();
+}
+for (const type of ["pointerup","pointercancel","lostpointercapture"]) iconArea.addEventListener(type,finishMove);
+iconArea.addEventListener("click", event => {
+  if (event.detail && suppressClick && suppressClick.contains(event.target)) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+  suppressClick = null;
+},true);
+desktopMenu.addEventListener("click", event => {
+  const action = event.target.closest("button")?.dataset.desktopAction;
+  if (!["auto","snap","arrange","reset","refresh"].includes(action)) return;
+  if (action === "auto" || action === "snap") layout[action] = !layout[action];
+  if (action === "reset") layout = {positions:{},auto:false,snap:false};
+  layoutIcons(action === "arrange" || action === "reset" || (action === "auto" && layout.auto));
+  saveIcons();
+  desktopView.focus();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !desktopMenu.hidden) {
+    event.stopImmediatePropagation();
+    desktopMenu.hidden = true;
+    desktopView.focus();
+  } else if ((event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) &&
+             (event.target === desktopView || iconArea.contains(event.target))) {
+    event.preventDefault();
+    const rect = event.target.getBoundingClientRect();
+    openDesktopMenu(rect.left + 8, rect.top + 8);
+  } else if (desktopMenu.contains(event.target) && ["ArrowDown","ArrowUp","Home","End"].includes(event.key)) {
+    event.preventDefault();
+    const buttons = Array.from(desktopMenu.children);
+    const index = buttons.indexOf(document.activeElement);
+    const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length-1 : index + (event.key === "ArrowDown" ? 1 : -1);
+    buttons[(next + buttons.length) % buttons.length].focus();
+  }
+},true);
+layoutIcons();
+saveIcons();
+new ResizeObserver(() => layoutIcons()).observe(iconArea);
 
 setInterval(clock, 10000);
 </script>
