@@ -2795,17 +2795,80 @@ function publishGithubRepos(repos, source, updatedAt) {
   const stars = document.getElementById("repo-stat-stars");
   const forks = document.getElementById("repo-stat-forks");
   const updated = document.getElementById("repo-stat-updated");
-  if (count) count.textContent = String(repos.length);
-  if (stars) stars.textContent = String(repos.reduce((sum, repo) => sum + repo.stargazers_count, 0));
-  if (forks) forks.textContent = String(repos.reduce((sum, repo) => sum + repo.forks_count, 0));
+  if (count) count.textContent = source === "error" ? "—" : String(repos.length);
+  if (stars) stars.textContent = source === "error" ? "—" : String(repos.reduce((sum, repo) => sum + repo.stargazers_count, 0));
+  if (forks) forks.textContent = source === "error" ? "—" : String(repos.reduce((sum, repo) => sum + repo.forks_count, 0));
   if (updated) {
     const date = updatedAt ? new Date(updatedAt) : null;
-    updated.textContent = source === "live" ? "Live data from GitHub" :
+    updated.textContent = source === "error" ? "Public repository data is unavailable" :
+      source === "live" ? "Live data from GitHub" :
       source === "local" ? "Saved in this browser · checking GitHub" :
       date && !Number.isNaN(date.valueOf()) ? `Saved public snapshot · ${date.toLocaleDateString()}` :
       "Using saved public repository data";
   }
   window.dispatchEvent(new CustomEvent("portfolio:github-repositories", { detail: { repos, source, updatedAt } }));
+}
+let publicRepositoryData = null;
+let publicRepositoryPromise = null;
+let publicRepositoryController = null;
+function loadPublicRepositoryData(force = false) {
+  if (!force && publicRepositoryPromise) return publicRepositoryPromise;
+  if (!force && publicRepositoryData && publicRepositoryData.source !== "error")
+    return Promise.resolve(publicRepositoryData);
+  if (force) publicRepositoryController?.abort();
+  const previous = publicRepositoryData?.source !== "error" ? publicRepositoryData : null;
+  const controller = new AbortController();
+  publicRepositoryController = controller;
+  const request = (async () => {
+    let cached = null;
+    try {
+      const saved = JSON.parse(localStorage.getItem(GITHUB_CACHE_KEY) || "null");
+      const repos = normalizePublicRepos(saved?.repos);
+      if (repos.length) {
+        cached = { repos, source: "local", updatedAt: typeof saved.savedAt === "string" ? saved.savedAt : "" };
+        publicRepositoryData = cached;
+        publishGithubRepos(cached.repos, cached.source, cached.updatedAt);
+      }
+    } catch { /* Storage may be disabled; continue with the live request. */ }
+    try {
+      let all = [], page = 1, batch;
+      do {
+        const response = await fetch(`https://api.github.com/users/${GITHUB_OWNER}/repos?per_page=100&sort=updated&page=${page}&type=owner`, { signal: controller.signal, headers: { Accept: "application/vnd.github+json" } });
+        if (!response.ok) throw new Error("GitHub request failed");
+        batch = await response.json();
+        if (!Array.isArray(batch)) throw new Error("Unexpected GitHub response");
+        all = all.concat(batch); page++;
+      } while (batch.length === 100 && page <= 10);
+      if (controller.signal.aborted) return publicRepositoryData;
+      const result = { repos: normalizePublicRepos(all), source: "live", updatedAt: new Date().toISOString() };
+      publicRepositoryData = result;
+      publishGithubRepos(result.repos, result.source, result.updatedAt);
+      try { localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({ repos: result.repos, savedAt: result.updatedAt })); } catch { /* The live result still works for this visit. */ }
+      return result;
+    } catch {
+      if (controller.signal.aborted) return publicRepositoryData;
+      if (cached) return cached;
+      if (previous) return previous;
+      try {
+        const response = await fetch("./github-projects.json", { signal: controller.signal, cache: "no-cache" });
+        if (!response.ok) throw new Error("Snapshot unavailable");
+        const snapshot = await response.json();
+        const result = { repos: normalizePublicRepos(snapshot.repos), source: "snapshot", updatedAt: snapshot.generated_at || "" };
+        if (controller.signal.aborted || !result.repos.length) throw new Error("Snapshot empty");
+        publicRepositoryData = result;
+        publishGithubRepos(result.repos, result.source, result.updatedAt);
+        try { localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({ repos: result.repos, savedAt: result.updatedAt })); } catch { /* The snapshot still works for this visit. */ }
+        return result;
+      } catch {
+        const result = { repos: [], source: "error", updatedAt: "" };
+        publicRepositoryData = result;
+        publishGithubRepos(result.repos, result.source, result.updatedAt);
+        return result;
+      }
+    }
+  })();
+  publicRepositoryPromise = request;
+  return request;
 }
 function formatRepoDate(value) {
   const date = value ? new Date(value) : null;
@@ -2841,8 +2904,7 @@ function ReadmePreview({ repo }) {
   );
 }
 
-// The public API is refreshed on each Projects view, with local and scheduled
-// snapshots kept as a graceful fallback when the unauthenticated API is limited.
+// Public project data is loaded when the desktop starts, then shared with this view.
 function GithubProjects() {
   const [repos, setRepos] = React.useState([]);
   const [query, setQuery] = React.useState("");
@@ -2851,43 +2913,17 @@ function GithubProjects() {
   const [status, setStatus] = React.useState("loading");
   const [refresh, setRefresh] = React.useState(0);
   React.useEffect(() => {
-    const controller = new AbortController();
-    let localRepos = [], localSavedAt = "";
-    try {
-      const cache = JSON.parse(localStorage.getItem(GITHUB_CACHE_KEY) || "null");
-      localRepos = normalizePublicRepos(cache?.repos);
-      localSavedAt = typeof cache?.savedAt === "string" ? cache.savedAt : "";
-      if (localRepos.length) { setRepos(localRepos); setStatus("local"); publishGithubRepos(localRepos, "local", localSavedAt); }
-    } catch { /* Storage may be disabled; continue with the live request. */ }
-    async function load() {
-      try {
-        let all = [], page = 1, batch;
-        do {
-          const response = await fetch(`https://api.github.com/users/${GITHUB_OWNER}/repos?per_page=100&sort=updated&page=${page}&type=owner`, { signal: controller.signal, headers: { Accept: "application/vnd.github+json" } });
-          if (!response.ok) throw new Error("GitHub request failed");
-          batch = await response.json();
-          if (!Array.isArray(batch)) throw new Error("Unexpected GitHub response");
-          all = all.concat(batch); page++;
-        } while (batch.length === 100 && page <= 10);
-        if (controller.signal.aborted) return;
-        const normalized = normalizePublicRepos(all), savedAt = new Date().toISOString();
-        setRepos(normalized); setStatus("live"); publishGithubRepos(normalized, "live", savedAt);
-        try { localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({ repos: normalized, savedAt })); } catch { /* Session works without persistent storage. */ }
-      } catch {
-        if (controller.signal.aborted) return;
-        if (localRepos.length) { setStatus("local"); publishGithubRepos(localRepos, "local", localSavedAt); return; }
-        try {
-          const response = await fetch("./github-projects.json", { signal: controller.signal, cache: "no-cache" });
-          if (!response.ok) throw new Error("Snapshot unavailable");
-          const snapshot = await response.json(), normalized = normalizePublicRepos(snapshot.repos);
-          if (controller.signal.aborted || !normalized.length) throw new Error("Snapshot empty");
-          setRepos(normalized); setStatus("snapshot"); publishGithubRepos(normalized, "snapshot", snapshot.generated_at);
-          try { localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({ repos: normalized, savedAt: snapshot.generated_at || "" })); } catch { /* Snapshot still works for this visit. */ }
-        } catch { if (!controller.signal.aborted) setStatus("error"); }
-      }
-    }
-    load();
-    return () => controller.abort();
+    let active = true;
+    if (publicRepositoryData) {
+      setRepos(publicRepositoryData.repos);
+      setStatus(publicRepositoryData.source);
+    } else setStatus("loading");
+    loadPublicRepositoryData(refresh > 0).then(result => {
+      if (!active || !result) return;
+      setRepos(result.repos);
+      setStatus(result.source);
+    });
+    return () => { active = false; };
   }, [refresh]);
   const words = query.trim().toLowerCase();
   const filtered = repos.filter(repo => {
@@ -4071,6 +4107,7 @@ window.addEventListener("portfolio:github-repositories", event => {
   }
   try { localStorage.setItem(seenRepositoriesKey, JSON.stringify(Object.fromEntries(repos.map(repo => [repo.name, repo.updated_at || ""])))); } catch {}
 });
+loadPublicRepositoryData();
 $("calendar-toggle").setAttribute("aria-expanded", "false");
 $("notifications-toggle").setAttribute("aria-expanded", "false");
 document.addEventListener("click", event => {
