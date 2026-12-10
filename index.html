@@ -17,6 +17,8 @@
       content="Software development, Linux, and co-founding MK Delivery in Ethiopia."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mujahid-ali-f.github.io/ubuntu-portfolio/" />
+    <meta name="twitter:card" content="summary" />
     <title>Mujahid Ali Fedlelmewla | Portfolio</title>
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2U5NTQyMCIvPjxwYXRoIGQ9Ik02IDEwaDhsMyAzaDl2MTFINnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=" type="image/svg+xml" />
     
@@ -1613,6 +1615,79 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
 [data-theme="light"] .glance-heading > small { color:#5d6674; }
 [data-theme="light"] .controls button { background:#d4d9df; color:#273447; }
 [data-theme="light"] .controls button.close { background:#bd3f19; color:#fff; }
+
+/* Real repository metrics replace simulated device telemetry. */
+.portfolio-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:10px 0 6px; }
+.portfolio-stats > div { min-width:0; padding:8px; border:1px solid var(--edge); border-radius:7px; background:var(--inset); }
+.portfolio-stats dt { color:var(--soft); font-size:9px; line-height:1.35; }
+.portfolio-stats dd { margin:4px 0 0; color:var(--ink); font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; }
+.portfolio-updated { margin:6px 0; color:var(--soft); font-size:9px; line-height:1.45; }
+.snapshot-link { color:#f2a07c; font-size:9px; text-decoration:none; }
+.snapshot-link:hover { text-decoration:underline; }
+.repo-card { min-height:0; }
+.repo-card .repo-link { display:flex; flex-direction:column; gap:7px; color:inherit; text-decoration:none; }
+.repo-card .repo-link:focus-visible,.repo-card button:focus-visible { outline:2px solid #f2a07c; outline-offset:3px; border-radius:4px; }
+.repo-badges,.repo-topics,.repo-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.repo-badges .tag,.repo-topics span { display:inline-flex; align-items:center; border:1px solid #685047; border-radius:999px; padding:3px 7px; color:#f5bfaa; font-size:9px; line-height:1.3; }
+.repo-topics { margin-top:auto; }
+.repo-card .repo-meta { color:var(--soft); font-size:10px; line-height:1.5; }
+.repo-actions { margin-top:4px; }
+.repo-actions button,.repo-actions a { border:1px solid #685047; border-radius:6px; padding:6px 8px; color:#f5c0a8; font:inherit; font-size:10px; text-decoration:none; }
+.repo-actions button:hover,.repo-actions a:hover { background:#473029; }
+.repo-readme { max-height:230px; overflow:auto; padding:10px; border:1px solid var(--edge); border-radius:8px; background:var(--inset); }
+.repo-readme pre { margin:0; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; font:10px/1.55 var(--mono); }
+.github-tools select { min-height:38px; max-width:100%; padding:8px 10px; border:1px solid #55463f; border-radius:8px; background:#171717; color:#f7f1ef; font:inherit; }
+.github-tools label { display:grid; gap:4px; color:var(--mute); font-size:10px; }
+.github-tools label select { min-width:135px; }
+.github-empty { grid-column:1/-1; padding:14px; border:1px dashed var(--edge); border-radius:8px; color:var(--soft); }
+[data-theme="light"] .portfolio-stats > div { background:#fff; border-color:#d1d5dd; }
+[data-theme="light"] .portfolio-stats dd { color:#192032; }
+[data-theme="light"] .portfolio-updated,.portfolio-stats dt { color:var(--soft); }
+[data-theme="light"] .snapshot-link { color:#8e3c1e; }
+[data-theme="light"] .repo-badges .tag,[data-theme="light"] .repo-topics span { color:#74341b; border-color:#d8b6a5; }
+[data-theme="light"] .repo-actions button,[data-theme="light"] .repo-actions a { color:#74341b; border-color:#d8b6a5; }
+[data-theme="light"] .repo-actions button:hover,[data-theme="light"] .repo-actions a:hover { background:#f5e5dc; }
+[data-theme="light"] .repo-readme { background:#fff; }
+[data-theme="light"] .github-tools select { background:#fff; color:#32251f; border-color:#c9aea0; }
+@media(max-width:760px) { .conky { display:none; } }
+@media(max-width:640px) { .github-tools { display:grid; grid-template-columns:1fr 1fr; align-items:stretch; } .github-tools input { grid-column:1/-1; width:100%; } .github-tools label { min-width:0; } .github-tools label select { width:100%; min-width:0; } .github-tools button { grid-column:1/-1; } .repo-grid { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { .repo-card { transition:none; } }
+.system-right #calendar-toggle,.system-right #notifications-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:28px; padding:4px 7px; border-radius:6px; color:inherit; }
+.system-right #calendar-toggle:hover,.system-right #notifications-toggle:hover,.system-right #calendar-toggle[aria-expanded=true],.system-right #notifications-toggle[aria-expanded=true] { background:#ffffff18; }
+.system-right #notifications-toggle { position:relative; gap:5px; }
+#notification-count:not(:empty) { min-width:15px; height:15px; display:inline-grid; place-items:center; border-radius:99px; background:#e95420; color:white; font-size:9px; line-height:1; }
+.panel-popover { position:absolute; z-index:300; top:calc(100% + 6px); right:8px; width:min(360px,calc(100vw - 16px)); max-height:calc(100dvh - 52px); overflow:auto; padding:14px; border:1px solid var(--edge); border-radius:12px; background:var(--surface); color:var(--ink); box-shadow:0 14px 38px #0006; }
+#calendar-panel { right:72px; }
+.popover-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.popover-heading strong { font-size:13px; }
+.popover-heading button { min-width:28px; min-height:28px; padding:4px 7px; border:1px solid var(--edge); border-radius:6px; background:var(--tile); color:var(--ink); }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
+.calendar-weekday,.calendar-day,.calendar-blank { min-height:31px; display:grid; place-items:center; border-radius:5px; }
+.calendar-weekday { color:var(--soft); font-size:9px; font-weight:700; }
+.calendar-day { background:var(--tile); color:var(--ink); }
+.calendar-day[aria-current=date] { background:#e95420; color:white; font-weight:700; }
+.calendar-note { margin:12px 0 0; color:var(--soft); font-size:10px; }
+.notification-list { display:grid; gap:8px; }
+.notification-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 10px; padding:10px; border:1px solid var(--edge); border-radius:8px; background:var(--tile); }
+.notification-item strong { font-size:11px; }
+.notification-item p { grid-column:1/-1; margin:0; color:var(--soft); font-size:10px; line-height:1.5; overflow-wrap:anywhere; }
+.notification-item time { color:var(--soft); font-size:9px; }
+.notification-item button,.clear-notifications { padding:4px 7px; border:1px solid var(--edge); border-radius:5px; color:var(--ink); font-size:9px; }
+.clear-notifications { margin-top:10px; }
+.notification-empty { margin:8px 0; color:var(--soft); font-size:11px; }
+@media(max-width:640px) { #calendar-panel { right:4px; } #notification-panel { right:4px; } .system-right #calendar-toggle { padding-inline:3px; } }
+[data-theme="light"] .panel-popover { box-shadow:0 14px 38px #3333; }
+#desktop-menu { position:absolute; z-index:220; min-width:190px; display:grid; gap:2px; padding:6px; border:1px solid #514746; border-radius:8px; background:#211e20; color:#f6f1ef; box-shadow:0 12px 32px #0007; }
+#desktop-menu button { min-height:34px; padding:7px 10px; border-radius:5px; text-align:left; }
+#desktop-menu button:hover,#desktop-menu button:focus-visible { background:#44302c; }
+#lock-screen { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:radial-gradient(ellipse at center,#34202c,#100c12 78%); color:#fff; }
+.lock-card { width:min(420px,100%); padding:28px; border:1px solid #6c4b45; border-radius:16px; background:#1f1b20f2; text-align:center; box-shadow:0 18px 55px #0008; }
+.lock-card h1 { margin:10px 0; font:600 24px/1.2 system-ui,sans-serif; }
+.lock-card p { color:#c9bdc0; line-height:1.6; }
+.lock-card button { margin-top:12px; padding:10px 15px; border-radius:7px; background:#e95420; color:#fff; }
+[data-theme="light"] #desktop-menu { background:#fff; color:#192032; border-color:#cbd1d9; box-shadow:0 12px 32px #0003; }
+[data-theme="light"] #desktop-menu button:hover,[data-theme="light"] #desktop-menu button:focus-visible { background:#f3dfd6; }
+@media(max-width:640px) { .window,.overlay { left:0!important; top:0!important; width:100%!important; height:100%!important; min-width:0; min-height:0; max-width:100%; max-height:100%; resize:none; border-radius:0; } }
 </style>
     
     
@@ -1627,9 +1702,10 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
         Activities</button
       ><span class="system-name">Ubuntu 24.04 LTS</span
       ><span class="system-right"
-        ><time id="clock"></time
+        ><button id="calendar-toggle" type="button" aria-label="Open calendar" aria-controls="calendar-panel" aria-expanded="false"><time id="clock"></time></button
+        ><button id="notifications-toggle" type="button" aria-label="Portfolio notifications" aria-controls="notification-panel" aria-expanded="false"><span data-icon="activity" aria-hidden="true"></span><span id="notification-count" aria-live="polite"></span></button
         ><button class="signals" id="network-toggle" type="button"
-          aria-label="Wi-Fi status" aria-controls="network-panel" aria-expanded="false">
+          aria-label="Portfolio quick settings (simulated)" aria-controls="network-panel" aria-expanded="false" title="Simulated controls; your device is unaffected">
           <span data-icon="wifi"></span><span data-icon="volume"></span>
           <i class="online" aria-hidden="true"></i>
         </button></span>
@@ -1641,15 +1717,39 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
         <div class="appearance-card"><div class="quick-line"><span id="appearance-icon" class="tile-icon" data-icon="monitor"></span><span><b>Appearance</b><small id="theme-caption"></small></span></div><div class="theme-options"><button data-theme-choice="system" aria-pressed="true"><span data-icon="monitor" aria-hidden="true"></span> System</button><button data-theme-choice="light" aria-pressed="false"><span data-icon="sun" aria-hidden="true"></span> Light</button><button data-theme-choice="dark" aria-pressed="false"><span data-icon="moon" aria-hidden="true"></span> Dark</button></div></div>
         <button class="settings-link quick-line" id="open-settings"><span class="tile-icon" data-icon="settings"></span><span><b>Settings</b><small>Background, accent and appearance</small></span><span class="open-label">Open</span></button>
         <div class="sliders"><label for="volume"><span data-icon="volume"></span>Volume<output id="volume-value">80%</output></label><input id="volume" type="range" min="0" max="100" value="80"><label for="brightness"><span data-icon="sun"></span>Brightness<output id="brightness-value">100%</output></label><input id="brightness" type="range" min="20" max="100" value="100"></div>
-        <footer class="quick-foot"><span>♢ &nbsp;Secure Boot Active</span><button id="dismiss-quick" aria-label="Close quick settings">⏻</button></footer>
+        <footer class="quick-foot"><span>Simulated controls · your device is unaffected</span><button id="dismiss-quick" aria-label="Close quick settings">×</button></footer>
+      </section>
+      <section id="calendar-panel" class="panel-popover" aria-label="Calendar" hidden>
+        <header class="popover-heading"><button id="calendar-prev" type="button" aria-label="Previous month">‹</button><strong id="calendar-month"></strong><button id="calendar-next" type="button" aria-label="Next month">›</button></header>
+        <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Current month"></div>
+        <p class="calendar-note" id="calendar-note">Local calendar · no external calendar is connected.</p>
+      </section>
+      <section id="notification-panel" class="panel-popover" aria-label="Portfolio notifications" hidden>
+        <header class="popover-heading"><strong>Notifications</strong><button id="dnd-toggle" type="button" aria-pressed="false">Do Not Disturb: Off</button></header>
+        <div id="notification-list" class="notification-list" aria-live="polite"></div>
+        <button id="clear-notifications" class="clear-notifications" type="button">Clear all</button>
       </section>
     </header>
-    <div id="desktop">
+    <div id="desktop" tabindex="0" aria-label="Ubuntu-inspired portfolio desktop">
+      <nav id="desktop-menu" role="menu" aria-label="Desktop options" hidden>
+        <button type="button" role="menuitem" data-desktop-action="terminal">Open Terminal</button>
+        <button type="button" role="menuitem" data-desktop-action="wallpaper">Change Background</button>
+        <button type="button" role="menuitem" data-desktop-action="settings">Display Settings</button>
+        <button type="button" role="menuitem" data-desktop-action="refresh">Refresh Desktop</button>
+        <button type="button" role="menuitem" data-desktop-action="lock">Lock Desktop</button>
+        <button type="button" role="menuitem" data-desktop-action="about">About This System</button>
+      </nav>
       <canvas id="wallpaper" aria-hidden="true"></canvas>
       <nav id="shortcuts" aria-label="Desktop shortcuts"></nav>
-      <aside class="conky" aria-label="Simulated system telemetry">
-        <header><b><span data-icon="activity" aria-hidden="true"></span> SYSTEM TELEMETRY</b><span>Conky</span></header>
-        <div id="gauges"></div>
+      <aside class="conky" aria-label="Live public GitHub snapshot">
+        <header><b><span data-icon="activity" aria-hidden="true"></span> PORTFOLIO SNAPSHOT</b><span>GitHub</span></header>
+        <dl class="portfolio-stats" aria-live="polite">
+          <div><dt>Public repositories</dt><dd id="repo-stat-count">Loading…</dd></div>
+          <div><dt>Stars</dt><dd id="repo-stat-stars">—</dd></div>
+          <div><dt>Forks</dt><dd id="repo-stat-forks">—</dd></div>
+        </dl>
+        <p class="portfolio-updated" id="repo-stat-updated">Reading public repository data…</p>
+        <a class="snapshot-link" href="https://github.com/mujahid-ali-F?tab=repositories" target="_blank" rel="noopener noreferrer">Browse public repositories ↗</a>
       </aside>
       <main id="files" class="window" aria-label="File manager">
         <header class="titlebar">
@@ -1707,6 +1807,9 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
         <div class="settings-body"><nav aria-label="Settings sections"><button data-section="appearance" aria-pressed="true"><span data-icon="palette" aria-hidden="true"></span> Appearance</button><button data-section="wall" aria-pressed="false"><span data-icon="monitor" aria-hidden="true"></span> Wallpaper Color</button></nav>
         <div class="settings-content"><section id="appearance"><h2>Global System Theme</h2><p>Applies light or dark mode across all windows and menus.</p><div class="theme-options"><button data-theme-choice="system" aria-pressed="true"><span data-icon="monitor" aria-hidden="true"></span> System</button><button data-theme-choice="dark" aria-pressed="false"><span data-icon="moon" aria-hidden="true"></span> Dark Yaru</button><button data-theme-choice="light" aria-pressed="false"><span data-icon="sun" aria-hidden="true"></span> Light Mode</button></div></section>
         <section id="wall" hidden><h2>Wallpaper color</h2><p>Choose a background for the animated desktop.</p><div class="swatches"><button data-wall="aubergine" aria-pressed="true" style="--swatch:#390b30">Aubergine</button><button data-wall="ocean" aria-pressed="false" style="--swatch:#12394c">Ocean</button><button data-wall="forest" aria-pressed="false" style="--swatch:#223c32">Forest</button></div></section></div></div>
+      </section>
+      <section id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title" hidden>
+        <div class="lock-card"><span class="app-emblem">Ubuntu portfolio</span><h1 id="lock-title">Session locked</h1><p>This is a simulated guest session. Your browser and device are unaffected.</p><button id="unlock-session" type="button">Unlock guest session</button></div>
       </section>
       <section
         id="reader"
@@ -2402,7 +2505,7 @@ const pages = Object.assign(Object.create(null), {
   "read-bekolo": ["README.md \u2014 Bekolo", "Bekolo", "<p>GitHub project: Bekolo.</p><p>Technology: HTML.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/bekolo")],
   "read-my-repo": ["README.md \u2014 My Repo", "My Repo", "<p>GitHub project: My Repo.</p><p>Public repository on GitHub.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/my-repo")],
   "read-uni": ["README.md \u2014 Uni", "Uni", "<p>GitHub project: Uni.</p><p>Public repository on GitHub.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/uni")],
-  "read-scholar": ["README.md \u2014 Scholar", "Scholar", "<p>GitHub project: Scholar.</p><p>Private repository on GitHub. Access is limited to authorized users.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/scholar")],
+  "read-scholar": ["README.md \u2014 Scholar", "Scholar", "<p>GitHub project: Scholar.</p><p>Public repository on GitHub.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/scholar")],
   "read-data": ["README.md \u2014 Data", "Data", "<p>GitHub project: Data.</p><p>Public repository on GitHub.</p>" + external("View on GitHub", "https://github.com/mujahid-ali-F/data")],
   "mk-role": [
     "MK Delivery — Experience",
@@ -2656,48 +2759,178 @@ function Overview() {
   );
 }
 
+// Cache only sanitized public repository fields. GitHub API content is always
+// rendered as text; repository metadata never becomes executable markup.
+const GITHUB_OWNER = "mujahid-ali-F";
+const GITHUB_CACHE_KEY = "ubuntuPortfolio.publicRepos.v2";
+function safeHttpUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; }
+  catch { return ""; }
+}
+function normalizePublicRepo(repo) {
+  if (!repo || repo.private === true || typeof repo.name !== "string" ||
+      !/^[A-Za-z0-9_.-]+$/.test(repo.name) ||
+      (repo.owner?.login && repo.owner.login.toLowerCase() !== GITHUB_OWNER.toLowerCase()) ||
+      (repo.full_name && repo.full_name.toLowerCase() !== `${GITHUB_OWNER}/${repo.name}`.toLowerCase())) return null;
+  return {
+    id: String(repo.id || repo.full_name || repo.name), name: repo.name,
+    full_name: `${GITHUB_OWNER}/${repo.name}`,
+    description: typeof repo.description === "string" ? repo.description.slice(0, 500) : "",
+    html_url: `https://github.com/${GITHUB_OWNER}/${encodeURIComponent(repo.name)}`,
+    homepage: safeHttpUrl(repo.homepage), language: typeof repo.language === "string" ? repo.language : "",
+    topics: Array.isArray(repo.topics) ? repo.topics.filter(topic => typeof topic === "string").slice(0, 20) : [],
+    created_at: typeof repo.created_at === "string" ? repo.created_at : "",
+    updated_at: typeof repo.updated_at === "string" ? repo.updated_at : "",
+    pushed_at: typeof repo.pushed_at === "string" ? repo.pushed_at : "",
+    stargazers_count: Number.isFinite(Number(repo.stargazers_count)) ? Number(repo.stargazers_count) : 0,
+    forks_count: Number.isFinite(Number(repo.forks_count)) ? Number(repo.forks_count) : 0,
+    fork: repo.fork === true, archived: repo.archived === true,
+    default_branch: typeof repo.default_branch === "string" ? repo.default_branch : "main",
+  };
+}
+function normalizePublicRepos(repos) { return Array.isArray(repos) ? repos.map(normalizePublicRepo).filter(Boolean) : []; }
+function publishGithubRepos(repos, source, updatedAt) {
+  const count = document.getElementById("repo-stat-count");
+  const stars = document.getElementById("repo-stat-stars");
+  const forks = document.getElementById("repo-stat-forks");
+  const updated = document.getElementById("repo-stat-updated");
+  if (count) count.textContent = String(repos.length);
+  if (stars) stars.textContent = String(repos.reduce((sum, repo) => sum + repo.stargazers_count, 0));
+  if (forks) forks.textContent = String(repos.reduce((sum, repo) => sum + repo.forks_count, 0));
+  if (updated) {
+    const date = updatedAt ? new Date(updatedAt) : null;
+    updated.textContent = source === "live" ? "Live data from GitHub" :
+      source === "local" ? "Saved in this browser · checking GitHub" :
+      date && !Number.isNaN(date.valueOf()) ? `Saved public snapshot · ${date.toLocaleDateString()}` :
+      "Using saved public repository data";
+  }
+  window.dispatchEvent(new CustomEvent("portfolio:github-repositories", { detail: { repos, source, updatedAt } }));
+}
+function formatRepoDate(value) {
+  const date = value ? new Date(value) : null;
+  return date && !Number.isNaN(date.valueOf())
+    ? date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+    : "Date unavailable";
+}
+function ReadmePreview({ repo }) {
+  const [expanded, setExpanded] = React.useState(false);
+  const [content, setContent] = React.useState("");
+  const [message, setMessage] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
+  async function togglePreview() {
+    if (expanded) { setExpanded(false); return; }
+    setExpanded(true);
+    if (content || message) return;
+    setLoading(true);
+    try {
+      const response = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${encodeURIComponent(repo.name)}/readme`, { headers: { Accept: "application/vnd.github+json" } });
+      if (response.status === 404) { setMessage("No README has been added to this repository yet."); return; }
+      if (!response.ok) throw new Error("README request failed");
+      const readme = await response.json();
+      const binary = atob(String(readme.content || "").replace(/\s/g, ""));
+      const markdown = new TextDecoder().decode(Uint8Array.from(binary, character => character.charCodeAt(0)));
+      setContent(markdown.slice(0, 5000));
+    } catch { setMessage("README preview is unavailable right now. Open the repository to view its files."); }
+    finally { setLoading(false); }
+  }
+  return h(React.Fragment, null,
+    h("button", { type: "button", "aria-expanded": expanded, onClick: togglePreview }, expanded ? "Hide README" : "Preview README"),
+    expanded && h("div", { className: "repo-readme", role: "region", "aria-label": `${repo.name} README preview` },
+      loading ? h("p", null, "Loading README…") : message ? h("p", null, message) : h("pre", null, content + (content.length >= 5000 ? "\n\n… preview shortened" : "")))
+  );
+}
+
+// The public API is refreshed on each Projects view, with local and scheduled
+// snapshots kept as a graceful fallback when the unauthenticated API is limited.
 function GithubProjects() {
   const [repos, setRepos] = React.useState([]);
   const [query, setQuery] = React.useState("");
+  const [kind, setKind] = React.useState("all");
+  const [sort, setSort] = React.useState("updated");
   const [status, setStatus] = React.useState("loading");
   const [refresh, setRefresh] = React.useState(0);
   React.useEffect(() => {
     const controller = new AbortController();
+    let localRepos = [], localSavedAt = "";
+    try {
+      const cache = JSON.parse(localStorage.getItem(GITHUB_CACHE_KEY) || "null");
+      localRepos = normalizePublicRepos(cache?.repos);
+      localSavedAt = typeof cache?.savedAt === "string" ? cache.savedAt : "";
+      if (localRepos.length) { setRepos(localRepos); setStatus("local"); publishGithubRepos(localRepos, "local", localSavedAt); }
+    } catch { /* Storage may be disabled; continue with the live request. */ }
     async function load() {
-      setStatus("loading");
       try {
         let all = [], page = 1, batch;
         do {
-          const response = await fetch("https://api.github.com/users/mujahid-ali-F/repos?per_page=100&sort=updated&page=" + page, { signal: controller.signal });
+          const response = await fetch(`https://api.github.com/users/${GITHUB_OWNER}/repos?per_page=100&sort=updated&page=${page}&type=owner`, { signal: controller.signal, headers: { Accept: "application/vnd.github+json" } });
           if (!response.ok) throw new Error("GitHub request failed");
           batch = await response.json();
           if (!Array.isArray(batch)) throw new Error("Unexpected GitHub response");
           all = all.concat(batch); page++;
         } while (batch.length === 100 && page <= 10);
-        if (!controller.signal.aborted) { setRepos(all); setStatus("ready"); }
-      } catch (error) { if (!controller.signal.aborted) setStatus("error"); }
+        if (controller.signal.aborted) return;
+        const normalized = normalizePublicRepos(all), savedAt = new Date().toISOString();
+        setRepos(normalized); setStatus("live"); publishGithubRepos(normalized, "live", savedAt);
+        try { localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({ repos: normalized, savedAt })); } catch { /* Session works without persistent storage. */ }
+      } catch {
+        if (controller.signal.aborted) return;
+        if (localRepos.length) { setStatus("local"); publishGithubRepos(localRepos, "local", localSavedAt); return; }
+        try {
+          const response = await fetch("./github-projects.json", { signal: controller.signal, cache: "no-cache" });
+          if (!response.ok) throw new Error("Snapshot unavailable");
+          const snapshot = await response.json(), normalized = normalizePublicRepos(snapshot.repos);
+          if (controller.signal.aborted || !normalized.length) throw new Error("Snapshot empty");
+          setRepos(normalized); setStatus("snapshot"); publishGithubRepos(normalized, "snapshot", snapshot.generated_at);
+          try { localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({ repos: normalized, savedAt: snapshot.generated_at || "" })); } catch { /* Snapshot still works for this visit. */ }
+        } catch { if (!controller.signal.aborted) setStatus("error"); }
+      }
     }
     load();
     return () => controller.abort();
   }, [refresh]);
-  const filtered = repos.filter(repo => [repo.name, repo.description, repo.language, ...(repo.topics || [])].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
-  return h("section", { className:"github-projects", "aria-labelledby":"github-projects-title" },
-    h("div", {className:"github-heading"}, h("div", null,
-      h("span", {className:"section-label"}, "LIVE FROM GITHUB"),
-      h("h2", {id:"github-projects-title"}, "More from my GitHub"),
-      h("p", null, "Public repositories update automatically. Search by name or technology.")),
-      h("a", {href:"https://github.com/mujahid-ali-F?tab=repositories", target:"_blank", rel:"noopener noreferrer", className:"action"}, "View GitHub ↗")),
-    h("div", {className:"github-tools"},
-      h("input", {type:"search", placeholder:"Filter by name or technology", "aria-label":"Filter GitHub repositories", value:query, onChange:e=>setQuery(e.target.value)}),
-      h("button", {type:"button", onClick:()=>setRefresh(value=>value+1)}, "↻ Refresh")),
-    h("p", {className:"github-status", role:"status"}, status === "loading" ? "Loading public repositories…" : status === "error" ? "GitHub is unavailable right now. Your curated projects above are still available; try Refresh." : filtered.length + (filtered.length === 1 ? " public repository" : " public repositories") + (query ? " found" : "")),
-    h("div", {className:"repo-grid"}, filtered.map(repo => h("a", {
-      key:repo.id, className:"repo-card", href:"https://github.com/mujahid-ali-F/" + encodeURIComponent(repo.name), target:"_blank", rel:"noopener noreferrer"
-    }, h("span", {className:"tag"}, repo.fork ? "⑂ FORK" : "◈ REPOSITORY"), h("strong", null, repo.name),
-      h("p", null, repo.description || "Explore this project on GitHub."),
-      h("small", null, [repo.language, repo.archived ? "Archived" : null, "Open on GitHub ↗"].filter(Boolean).join("  ·  ")))))
+  const words = query.trim().toLowerCase();
+  const filtered = repos.filter(repo => {
+    if (words && ![repo.name, repo.description, repo.language, ...repo.topics].join(" ").toLowerCase().includes(words)) return false;
+    const topics = repo.topics.map(topic => topic.toLowerCase());
+    if (kind === "original" && repo.fork) return false;
+    if (kind === "fork" && !repo.fork) return false;
+    if (kind === "archived" && !repo.archived) return false;
+    if (kind === "professional" && !topics.includes("professional")) return false;
+    if (kind === "experiment" && !topics.includes("experiment")) return false;
+    return true;
+  }).sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "stars" ? b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name) : new Date(b.updated_at) - new Date(a.updated_at));
+  const statusText = status === "loading" ? "Loading public repositories…" :
+    status === "local" ? "Showing saved public data while checking GitHub." :
+    status === "snapshot" ? "GitHub is unavailable. Showing the scheduled public snapshot." :
+    status === "error" ? "GitHub and the saved snapshot are unavailable. Your curated projects above remain available; try Refresh." :
+    `${repos.length} public ${repos.length === 1 ? "repository" : "repositories"} · live from GitHub`;
+  const category = repo => repo.fork ? "Fork" : repo.topics.includes("professional") ? "Professional" : repo.topics.includes("experiment") ? "Experiment" : "Original repository";
+  return h("section", { className: "github-projects", "aria-labelledby": "github-projects-title" },
+    h("div", { className: "github-heading" }, h("div", null,
+      h("span", { className: "section-label" }, "LIVE FROM GITHUB"),
+      h("h2", { id: "github-projects-title" }, "More from my GitHub"),
+      h("p", null, "Public repositories sync automatically. Search, filter, sort, and preview each README.")),
+      h("a", { href: `https://github.com/${GITHUB_OWNER}?tab=repositories`, target: "_blank", rel: "noopener noreferrer", className: "action" }, "View GitHub ↗")),
+    h("div", { className: "github-tools" },
+      h("input", { type: "search", placeholder: "Filter by name, topic, or technology", "aria-label": "Filter GitHub repositories", value: query, onChange: event => setQuery(event.target.value) }),
+      h("label", null, "Type", h("select", { "aria-label": "Filter by repository type", value: kind, onChange: event => setKind(event.target.value) },
+        h("option", { value: "all" }, "All types"), h("option", { value: "original" }, "Original repositories"), h("option", { value: "fork" }, "Forks"), h("option", { value: "professional" }, "Professional topic"), h("option", { value: "experiment" }, "Experiment topic"), h("option", { value: "archived" }, "Archived"))),
+      h("label", null, "Sort", h("select", { "aria-label": "Sort GitHub repositories", value: sort, onChange: event => setSort(event.target.value) },
+        h("option", { value: "updated" }, "Recently updated"), h("option", { value: "name" }, "Name A–Z"), h("option", { value: "stars" }, "Most stars"))),
+      h("button", { type: "button", onClick: () => setRefresh(value => value + 1), "aria-label": "Refresh public GitHub repositories" }, "↻ Refresh")),
+    h("p", { className: "github-status", role: "status" }, statusText + (["live", "local", "snapshot"].includes(status) ? ` ${filtered.length} shown.` : "")),
+    h("div", { className: "repo-grid" }, filtered.length ? filtered.map(repo => h("article", { key: repo.id, className: "repo-card" },
+      h("div", { className: "repo-badges" }, h("span", { className: "tag" }, category(repo)), repo.archived && h("span", { className: "tag" }, "Archived")),
+      h("a", { className: "repo-link", href: repo.html_url, target: "_blank", rel: "noopener noreferrer" },
+        h("strong", null, repo.name), h("p", null, repo.description || "No description added yet."),
+        h("span", { className: "repo-meta" }, `${repo.language || "Language not specified"} · Created ${formatRepoDate(repo.created_at)} · Updated ${formatRepoDate(repo.updated_at)} · ★ ${repo.stargazers_count} · Forks ${repo.forks_count}`)),
+      repo.topics.length > 0 && h("div", { className: "repo-topics", "aria-label": "Repository topics" }, repo.topics.map(topic => h("span", { key: topic }, topic))),
+      h("div", { className: "repo-actions" }, h(ReadmePreview, { repo }), repo.homepage && h("a", { href: repo.homepage, target: "_blank", rel: "noopener noreferrer" }, "Live demo ↗")))) :
+      h("p", { className: "github-empty" }, status === "error" ? "No live data is available." : ["professional", "experiment"].includes(kind) ? `No public repositories are tagged ${kind}. Add that topic on GitHub to classify one.` : "No repositories match these filters."))
   );
 }
+
 function DirectoryView({ directory, list }) {
   const items = entries[directory];
   const colors = {
@@ -2824,10 +3057,19 @@ for (const section of document.querySelectorAll("[data-section]")) {
 for (const button of document.querySelectorAll("[data-wall]")) {
   button.onclick = () => {
     $("desktop").dataset.wallpaper = button.dataset.wall;
+    try { localStorage.setItem("portfolio.wallpaper", button.dataset.wall); } catch {}
     document.querySelectorAll("[data-wall]").forEach(item =>
       item.setAttribute("aria-pressed", String(item === button)));
   };
 }
+try {
+  const savedWallpaper = localStorage.getItem("portfolio.wallpaper");
+  if (["aubergine", "ocean", "forest"].includes(savedWallpaper)) {
+    $("desktop").dataset.wallpaper = savedWallpaper;
+    document.querySelectorAll("[data-wall]").forEach(item =>
+      item.setAttribute("aria-pressed", String(item.dataset.wall === savedWallpaper)));
+  }
+} catch {}
 for (const [id, name] of [["wifi-switch", "mk-office"], ["bt-switch", "Connected"]]) {
   const button = $(id);
   button.onclick = () => {
@@ -2851,6 +3093,7 @@ for (const id of ["volume", "brightness"]) {
 const contentRoot = ReactDOM.createRoot($("viewport"));
 const windows = ["files", "reader", "terminal", "settings"];
 const opened = new Set(["files"]);
+let githubRepositories = [];
 let topWindow = "files",
   historyStack = ["home"],
   position = 0,
@@ -2905,6 +3148,16 @@ function launch(id) {
   closeLauncher();
   if (id === "terminal") {
     showWindow("terminal");
+    return;
+  }
+  if (id.startsWith("github-repo:")) {
+    const repo = githubRepositories.find(item => item.name === id.slice("github-repo:".length));
+    if (repo) {
+      const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+      openReader(`${repo.name} — GitHub`, repo.name,
+        `<p>${escapeHTML(repo.description || "No description added yet.")}</p><p>Public repository on GitHub · ${escapeHTML(repo.language || "Language not specified")} · ${repo.fork ? "Fork" : "Original repository"} · ★ ${repo.stargazers_count} · ${repo.forks_count} forks</p>` +
+        external("Open repository on GitHub", repo.html_url));
+    }
     return;
   }
   if (id === "overview") {
@@ -3170,6 +3423,22 @@ const activities = [
     ([id, label, symbol, kind]) => [id, label.replaceAll("_", " "), symbol, kind, ""]
   )
 ];
+window.addEventListener("portfolio:github-repositories", event => {
+  githubRepositories = Array.isArray(event.detail?.repos) ? event.detail.repos : [];
+  for (let index = activities.length - 1; index >= 0; index--) {
+    if (activities[index][0].startsWith("github-repo:")) activities.splice(index, 1);
+  }
+  for (const repo of githubRepositories) {
+    activities.push([
+      `github-repo:${repo.name}`,
+      repo.name.replaceAll("_", " "),
+      "link",
+      repo.fork ? "Fork" : "Public repository",
+      [repo.description, repo.language, ...(repo.topics || [])].filter(Boolean).join(" "),
+    ]);
+  }
+  if (!$("launcher").hidden) renderActivities();
+});
 function renderActivities() {
   const words = $("activity-search").value.trim().toLowerCase().split(/\s+/);
   const matches = activities.filter(row => words.every(word => row.join(" ").toLowerCase().includes(word)));
@@ -3219,6 +3488,43 @@ $("list").onclick = () => {
   if (view === "home") navigate("classic");
   else paintFiles();
 };
+const desktopMenu = $("desktop-menu");
+const lockScreen = $("lock-screen");
+let lockReturnFocus = null;
+const desktopView = $("desktop");
+function openDesktopMenu(x, y) {
+  desktopMenu.hidden = false;
+  const bounds = desktopView.getBoundingClientRect();
+  desktopMenu.style.left = Math.max(4, Math.min(bounds.width - desktopMenu.offsetWidth - 4, x - bounds.left)) + "px";
+  desktopMenu.style.top = Math.max(4, Math.min(bounds.height - desktopMenu.offsetHeight - 4, y - bounds.top)) + "px";
+  desktopMenu.querySelector("button")?.focus();
+}
+desktopView.addEventListener("contextmenu", event => {
+  if (event.target.closest(".window,#shortcuts,.conky,#desktop-menu")) return;
+  event.preventDefault();
+  openDesktopMenu(event.clientX, event.clientY);
+});
+desktopMenu.addEventListener("click", event => {
+  const action = event.target.closest("[data-desktop-action]")?.dataset.desktopAction;
+  if (!action) return;
+  desktopMenu.hidden = true;
+  if (action === "terminal") showWindow("terminal");
+  if (action === "wallpaper" || action === "settings") {
+    showWindow("settings");
+    document.querySelector(`[data-section="${action === "wallpaper" ? "wall" : "appearance"}"]`)?.click();
+  }
+  if (action === "refresh") { paintFiles(); paintTasks(); }
+  if (action === "about") openReader("About This System", "Ubuntu-inspired portfolio", "<p>This is a desktop-style portfolio simulation that runs in your browser. Quick settings and desktop controls affect only this page.</p><p>It presents Mujahid Ali’s projects, education, experience, résumé, and public GitHub repositories.</p>");
+  if (action === "lock") { lockReturnFocus = event.target; lockScreen.hidden = false; $("unlock-session").focus(); }
+});
+$("unlock-session").onclick = () => {
+  lockScreen.hidden = true;
+  if (lockReturnFocus?.isConnected) lockReturnFocus.focus();
+  else $("activities").focus();
+};
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#desktop-menu")) desktopMenu.hidden = true;
+});
 $("back").onclick = () => travel(-1);
 $("forward").onclick = () => travel(1);
 document.addEventListener("click", (event) => {
@@ -3251,7 +3557,7 @@ document.addEventListener("click", (event) => {
   }
   if (control) {
     const w = control.closest(".window");
-    if (control.dataset.control === "max") w.classList.toggle("maximized");
+    if (control.dataset.control === "max") { w.classList.toggle("maximized"); saveWindowLayout(); }
     else hideWindow(w.id, control.dataset.control === "close");
     return;
   }
@@ -3265,7 +3571,31 @@ document.addEventListener("keydown", (ev) => {
     else $("activity-search").focus();
     return;
   }
+  if (ev.ctrlKey && ev.altKey && ev.key.toLowerCase() === "t") {
+    ev.preventDefault();
+    showWindow("terminal");
+    return;
+  }
+  if (ev.altKey && ev.key === "Tab") {
+    const visible = windows.filter(w => opened.has(w) && !$(w).hidden);
+    if (visible.length > 1) {
+      ev.preventDefault();
+      const current = visible.indexOf(topWindow);
+      showWindow(visible[(current + 1) % visible.length]);
+    }
+    return;
+  }
   if (ev.key === "Escape") {
+    if (!$("calendar-panel").hidden) {
+      setPopover("calendar-panel", false);
+      $("calendar-toggle").focus();
+      return;
+    }
+    if (!$("notification-panel").hidden) {
+      setPopover("notification-panel", false);
+      $("notifications-toggle").focus();
+      return;
+    }
     if (!networkPanel.hidden) {
       setNetworkOpen(false);
       networkToggle.focus();
@@ -3292,7 +3622,7 @@ for (const w of windows) {
     if (topWindow !== w) front(w);
   });
   bar.addEventListener("dblclick", (ev) => {
-    if (!ev.target.closest("button")) win.classList.toggle("maximized");
+    if (!ev.target.closest("button")) { win.classList.toggle("maximized"); saveWindowLayout(); }
   });
   bar.addEventListener("pointerdown", (ev) => {
     if (
@@ -3329,10 +3659,78 @@ for (const w of windows) {
         ),
       ) + "px";
   });
+  bar.addEventListener("pointerup", ev => {
+    if (!drag) return;
+    const area = $("desktop").getBoundingClientRect();
+    if (ev.clientX <= area.left + 10) {
+      win.classList.remove("maximized");
+      win.style.left = "0px";
+      win.style.top = "0px";
+      win.style.width = Math.round(area.width / 2) + "px";
+      win.style.height = area.height + "px";
+    } else if (ev.clientX >= area.right - 10) {
+      win.classList.remove("maximized");
+      win.style.left = Math.floor(area.width / 2) + "px";
+      win.style.top = "0px";
+      win.style.width = Math.ceil(area.width / 2) + "px";
+      win.style.height = area.height + "px";
+    } else if (ev.clientY <= area.top + 8) {
+      win.classList.add("maximized");
+    }
+    drag = null;
+    saveWindowLayout();
+  });
   bar.addEventListener("lostpointercapture", () => {
     drag = null;
   });
 }
+const windowLayoutKey = "portfolio.window-layout.v1";
+let layoutSaveTimer;
+function clampWindowPositions() {
+  if (window.innerWidth <= 640) return;
+  const desktop = $("desktop");
+  for (const id of windows) {
+    const win = $(id);
+    if (win.hidden || win.classList.contains("maximized")) continue;
+    win.style.left = Math.max(0, Math.min(desktop.clientWidth - win.offsetWidth, win.offsetLeft)) + "px";
+    win.style.top = Math.max(0, Math.min(desktop.clientHeight - 44, win.offsetTop)) + "px";
+  }
+}
+function saveWindowLayout() {
+  clearTimeout(layoutSaveTimer);
+  layoutSaveTimer = setTimeout(() => {
+    if (window.innerWidth <= 640) return;
+    try {
+      const layout = Object.fromEntries(windows.map(id => {
+        const win = $(id);
+        const rect = win.getBoundingClientRect();
+        const computed = getComputedStyle(win);
+        return [id, { left: win.offsetLeft, top: win.offsetTop, width: Math.round(rect.width || parseFloat(computed.width) || 0), height: Math.round(rect.height || parseFloat(computed.height) || 0), maximized: win.classList.contains("maximized") }];
+      }));
+      localStorage.setItem(windowLayoutKey, JSON.stringify(layout));
+    } catch { /* Window behavior remains usable when storage is unavailable. */ }
+  }, 180);
+}
+function restoreWindowLayout() {
+  if (window.innerWidth <= 640) return;
+  try {
+    const layout = JSON.parse(localStorage.getItem(windowLayoutKey) || "null");
+    if (!layout || typeof layout !== "object") return;
+    const desktop = $("desktop");
+    for (const id of windows) {
+      const saved = layout[id], win = $(id);
+      if (!saved || ![saved.left, saved.top, saved.width, saved.height].every(Number.isFinite)) continue;
+      win.style.width = Math.max(300, Math.min(desktop.clientWidth, saved.width)) + "px";
+      win.style.height = Math.max(210, Math.min(desktop.clientHeight, saved.height)) + "px";
+      win.style.left = Math.max(0, Math.min(desktop.clientWidth - win.offsetWidth, saved.left)) + "px";
+      win.style.top = Math.max(0, Math.min(desktop.clientHeight - 44, saved.top)) + "px";
+      win.classList.toggle("maximized", saved.maximized === true);
+    }
+  } catch { /* Ignore an invalid saved layout. */ }
+}
+restoreWindowLayout();
+document.addEventListener("pointerup", saveWindowLayout, { passive: true });
+window.addEventListener("resize", () => requestAnimationFrame(() => { clampWindowPositions(); saveWindowLayout(); }), { passive: true });
 const commandHistory = [];
 let commandIndex = 0;
 function log(text, typed = false) {
@@ -3384,106 +3782,109 @@ function directory(path) {
   }
   return dir;
 }
+// Browser-only shell commands; no input is ever passed to the host system.
 function run(line) {
-  const [raw = "", ...remaining] = line.trim().split(/\s+/),
-    cmd = raw.toLowerCase(),
-    arg = remaining.join(" ");
+  const tokens = line.trim().split(/\s+/);
+  const cmd = (tokens.shift() || "").toLowerCase();
+  const flags = tokens.filter(token => /^-[a-z]+$/i.test(token));
+  const args = tokens.filter(token => !/^-[a-z]+$/i.test(token));
+  const arg = args.join(" ");
   if (!cmd) return;
   if (cmd === "help") {
-    log(
-      "Commands: help, whoami, pwd, ls, cd <folder>, cat <file>, open <item>, projects, education, experience, credentials, cv, contact, clear, exit. Use ↑ and ↓ for command history.",
-    );
+    log("Commands: help, whoami, pwd, ls [-la] [folder], cd <folder>, cat <file>, open <item>, projects, skills, github, education, experience, credentials, cv, contact, neofetch, history, date, clear, exit, sudo.");
+    log("Tab completes commands and portfolio paths. ↑ / ↓ recall commands. Ctrl+Alt+T opens this terminal.");
     return;
   }
-  if (cmd === "clear") {
-    $("output").replaceChildren();
-    return;
-  }
-  if (cmd === "exit") {
-    hideWindow("terminal", true);
+  if (cmd === "clear") { $("output").replaceChildren(); return; }
+  if (cmd === "exit") { hideWindow("terminal", true); return; }
+  if (cmd === "sudo") { log("mujahid is not in the sudoers file. This browser terminal is a safe simulation."); return; }
+  if (cmd === "date") { log(new Date().toLocaleString(undefined, { dateStyle: "full", timeStyle: "medium" })); return; }
+  if (cmd === "history") {
+    log(commandHistory.length ? commandHistory.map((item, index) => `${String(index + 1).padStart(3, " ")}  ${item}`).join("\n") : "No commands yet.");
     return;
   }
   if (cmd === "whoami" || cmd === "about") {
-    log(
-      displayName +
-        " — Computer Science student, MK Delivery co-founder, and personal IT volunteer in Ethiopia.",
-    );
+    log(`${displayName} — Computer Science student, MK Delivery co-founder, and personal IT volunteer in Ethiopia.`);
     return;
   }
   if (cmd === "pwd") {
-    log(promptText().split(":")[1].slice(0, -1).replace("~", "/home/mujahid"));
+    const path = promptText().split(":")[1].slice(0, -1).replace("~", "/home/mujahid");
+    log(path || "/home/mujahid");
     return;
   }
   if (cmd === "ls") {
     const target = arg ? directory(arg) : termDir;
-    if (!target) {
-      log("Directory not found: " + arg);
-      return;
-    }
-    log(
-      (entries[target] || [])
-        .map(([id, label]) => label + (entries[id] ? "/" : ""))
-        .join("   ") || "(empty)",
-    );
+    if (!target) { log("Directory not found: " + arg); return; }
+    const rows = entries[target] || [];
+    log(flags.some(flag => /l/i.test(flag))
+      ? rows.map(([id, label, , kind]) => `${entries[id] ? "directory" : "file"}\t${label}${entries[id] ? "/" : ""}\t${kind || ""}`).join("\n") || "(empty)"
+      : rows.map(([id, label]) => label + (entries[id] ? "/" : "")).join("   ") || "(empty)");
     return;
   }
   if (cmd === "cd") {
     const target = directory(arg);
-    if (target) {
-      termDir = target;
-      $("prompt").textContent = promptText();
-    } else log("Directory not found: " + arg);
+    if (target) { termDir = target; $("prompt").textContent = promptText(); }
+    else log("Directory not found: " + arg);
     return;
   }
   if (cmd === "cat" || cmd === "open") {
-    const row = findEntry(arg),
-      id = row ? row[0] : arg.toLowerCase();
+    const row = findEntry(arg), id = row ? row[0] : arg.toLowerCase();
     if (cmd === "cat" && pages[id]) {
       const tmp = document.createElement("div");
       tmp.innerHTML = pages[id][2].replace(/<\/(?:p|h2)>/g, "$&\n");
       log(tmp.textContent.trim());
       return;
     }
-    if (
-      cmd === "open" &&
-      (fileAssets[id] ||
-        id === "terminal" ||
-        id === "home" ||
-        id === "overview" ||
-        id === "store" ||
-        entries[id] ||
-        pages[id])
-    ) {
-      launch(id);
-      return;
-    }
     if (cmd === "cat" && id === "overview") {
-      log(
-        displayName + " — MK Delivery co-founder and Computer Science student.",
-      );
+      log(`${displayName} — Flutter and full-stack web development, MK Delivery co-founder, Computer Science student.`);
       return;
     }
-    log(
-      cmd === "cat"
-        ? "Choose a text file listed by ls."
-        : "Item not found: " + arg,
-    );
+    if (cmd === "open" && id.startsWith("github-repo:")) { launch(id); return; }
+    if (cmd === "open" && githubRepositories.some(repo => repo.name.toLowerCase() === arg.toLowerCase())) {
+      launch(`github-repo:${githubRepositories.find(repo => repo.name.toLowerCase() === arg.toLowerCase()).name}`);
+      return;
+    }
+    if (cmd === "open" && (fileAssets[id] || id === "terminal" || id === "home" || id === "overview" || id === "store" || entries[id] || pages[id])) { launch(id); return; }
+    log(cmd === "cat" ? "Choose a text file listed by ls." : "Item not found: " + arg);
     return;
   }
-  if (
-    [
-      "projects",
-      "education",
-      "experience",
-      "cv",
-      "contact",
-      "home",
-      "credentials",
-    ].includes(cmd)
-  ) {
-    launch(cmd);
+  if (cmd === "projects") {
+    const featured = entries.projects.slice(1).map(([, label]) => label.replaceAll("_", " ")).join(" · ");
+    const publicRepos = githubRepositories.length ? githubRepositories.map(repo => `${repo.name}${repo.fork ? " (fork)" : ""}`).join(" · ") : "GitHub data has not loaded; open Projects to refresh it.";
+    log(`Curated portfolio projects:\n${featured}\n\nPublic GitHub repositories:\n${publicRepos}`);
     return;
   }
+  if (cmd === "skills") {
+    log("Flutter and Dart — Android apps and Linux desktop software.\nReact, TypeScript, and web development — interactive interfaces and full-stack work.\nPython — data collection and algorithm projects.\nC++ — Celestial project.\nFirebase — MK Delivery app work.");
+    return;
+  }
+  if (cmd === "github") {
+    if (!githubRepositories.length) { log("Public GitHub data has not loaded. Open the Projects directory to refresh it."); return; }
+    const stars = githubRepositories.reduce((sum, repo) => sum + repo.stargazers_count, 0);
+    const forks = githubRepositories.reduce((sum, repo) => sum + repo.forks_count, 0);
+    log(`${githubRepositories.length} public repositories · ${stars} stars · ${forks} forks. Data is read from the public GitHub API.`);
+    return;
+  }
+  if (cmd === "education") {
+    log("University of the People — B.Sc. in Computer Science, February 2024–present; 79 of 120 credits completed as of the December 2026 résumé.\nMekelle Institute of Technology — IT studies, December 2023–December 2025.\nIntellectual International Schools — completed high school in 2020; national school-leaving examination in 2023.");
+    return;
+  }
+  if (cmd === "experience") {
+    log("MK Delivery — Co-founder; backend software and order-data flow for local food delivery in Mekelle.\nPersonal IT assistant — volunteer support in a personal capacity.\nSchool Digital Library — student developer, 2018–2020.");
+    return;
+  }
+  if (cmd === "credentials") {
+    log(entries.credentials.map(([, label, , kind]) => `${label.replaceAll("_", " ")} — ${kind}`).join("\n"));
+    return;
+  }
+  if (cmd === "neofetch") {
+    log("        .--.        OS: Ubuntu-inspired portfolio simulation\n       |o_o |       User: " + displayName + "\n       |:_/ |       Role: Flutter and full-stack developer\n      //   \\ \\      Location: Ethiopia\n     (|     | )     Projects: " + entries.projects.length + " curated · " + githubRepositories.length + " public GitHub repos\n    /'\\_   _/`\\    Shell: safe browser terminal\n    \\___)=(___/");
+    return;
+  }
+  if (cmd === "contact") { log(`${email}\nEthiopia · MK Delivery: mujahid.ceo@mkdeliver.com`); return; }
+  if (cmd === "cv") { log("Opening the résumé PDF."); launch("cv"); return; }
+  if (cmd === "home") { launch("home"); return; }
+  if (cmd === "projects" || cmd === "education" || cmd === "experience" || cmd === "contact" || cmd === "credentials") { launch(cmd); return; }
   log("Command not found: " + cmd + ". Type help.");
 }
 $("command-line").onsubmit = (ev) => {
@@ -3500,6 +3901,32 @@ $("command-line").onsubmit = (ev) => {
     $("command").scrollIntoView({ block: "nearest" });
 };
 $("command").onkeydown = (ev) => {
+  if (ev.key === "Tab") {
+    ev.preventDefault();
+    const value = $("command").value;
+    const parts = value.trimStart().split(/\s+/);
+    const commandNames = ["help", "whoami", "pwd", "ls", "cd", "cat", "open", "projects", "skills", "github", "education", "experience", "credentials", "cv", "contact", "neofetch", "history", "date", "clear", "exit", "sudo"];
+    let matches = [], replacement = "";
+    if (parts.length <= 1 && !/\s/.test(value)) {
+      matches = commandNames.filter(name => name.startsWith((parts[0] || "").toLowerCase()));
+      replacement = "";
+    } else {
+      const command = parts[0].toLowerCase();
+      const partial = parts.slice(1).join(" ").toLowerCase();
+      let rows = entries[termDir] || [];
+      if (command === "cd") rows = rows.filter(([id]) => entries[id]);
+      if (command === "cat") rows = rows.filter(([id]) => pages[id] || id === "overview");
+      if (!["cd", "ls", "cat", "open"].includes(command)) return;
+      matches = rows.map(([, label]) => label).filter(label => label.toLowerCase().startsWith(partial));
+      replacement = parts[0] + " ";
+    }
+    if (matches.length === 1) $("command").value = replacement + matches[0] + (entries[matches[0]] ? "/" : "") + " ";
+    else if (matches.length > 1) {
+      const prefix = matches.reduce((common, item) => { while (!item.toLowerCase().startsWith(common.toLowerCase())) common = common.slice(0, -1); return common; }, matches[0]);
+      $("command").value = replacement + (prefix.length > (parts.at(-1) || "").length ? prefix : value.slice(0, -1));
+    }
+    return;
+  }
   if (!["ArrowUp", "ArrowDown"].includes(ev.key)) return;
   ev.preventDefault();
   commandIndex = Math.max(
@@ -3519,34 +3946,143 @@ function clock() {
   });
   $("clock").dateTime = d.toISOString();
 }
-// Each simulated sensor uses its own scale and a rolling history.
-const metrics = [
-  { label: "CPU", color: "#C65D3B", unit: "%", low: 12, high: 69, decimals: 0,
-    values: [28,32,24,49,37,41,23,27,63,39,31,45,34,28,51,35,40,29,58,43] },
-  { label: "RAM", color: "#3b82f6", unit: "%", low: 39, high: 45, decimals: 1,
-    values: [41.2,41.6,41.1,42.4,42.1,43.3,42.6,41.8,42.2,40.7,41.4,42.7,42.2,43.6,42.4,41.5,42.3,41.7,43.2,42.1] },
-  { label: "NET", color: "#10b981", unit: " MB/s", low: 0.3, high: 5.5, decimals: 1,
-    values: [1.3,2.1,1.6,3.9,2.8,1.2,1.6,4.9,2.6,3.2,1.8,1.2,3.7,2.9,4.4,2.3,1.4,2.7,4.8,2.6] },
-];
-function gauges(tick) {
-  $("gauges").innerHTML = metrics.map(({label, color, unit, low, high, decimals, values}) => {
-    if (tick) {
-      const last = values[values.length - 1];
-      const fraction = (last - low) / (high - low);
-      const next = 0.14 + 0.32 * (1 - fraction) + Math.random() * 0.53;
-      values.shift();
-      values.push(Number((low + next * (high - low)).toFixed(decimals)));
-    }
-    const points = values.map((value, i) => {
-      const x = 2 + 196 * i / (values.length - 1);
-      const y = 33 - 30 * (value - low) / (high - low);
-      return x.toFixed(1) + "," + y.toFixed(1);
-    }).join(" ");
-    return `<div class="gauge" style="--trace:${color}"><header><span>${icon(label.toLowerCase())} ${label}</span><span>${values[values.length-1]}${unit}</span></header>
-      <svg viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true">
-      <polyline points="${points}" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg></div>`;
-  }).join("");
+let displayedMonth = new Date();
+let selectedCalendarDay = new Date();
+function renderCalendar() {
+  const grid = $("calendar-grid"), year = displayedMonth.getFullYear(), month = displayedMonth.getMonth();
+  $("calendar-month").textContent = displayedMonth.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+  grid.replaceChildren();
+  for (const label of ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]) {
+    const weekday = document.createElement("span");
+    weekday.className = "calendar-weekday";
+    weekday.setAttribute("role", "columnheader");
+    weekday.textContent = label;
+    grid.append(weekday);
+  }
+  const firstDay = new Date(year, month, 1).getDay();
+  const days = new Date(year, month + 1, 0).getDate();
+  for (let empty = 0; empty < firstDay; empty++) {
+    const blank = document.createElement("span");
+    blank.className = "calendar-blank";
+    blank.setAttribute("aria-hidden", "true");
+    grid.append(blank);
+  }
+  for (let day = 1; day <= days; day++) {
+    const date = new Date(year, month, day), button = document.createElement("button");
+    button.type = "button";
+    button.className = "calendar-day";
+    button.setAttribute("role", "gridcell");
+    button.setAttribute("aria-label", date.toLocaleDateString(undefined, { dateStyle: "full" }));
+    button.setAttribute("aria-pressed", String(date.toDateString() === selectedCalendarDay.toDateString()));
+    if (date.toDateString() === new Date().toDateString()) button.setAttribute("aria-current", "date");
+    button.textContent = String(day);
+    button.onclick = () => {
+      selectedCalendarDay = date;
+      $("calendar-note").textContent = `${date.toLocaleDateString(undefined, { dateStyle: "full" })} · no events scheduled in this portfolio demo.`;
+      renderCalendar();
+    };
+    grid.append(button);
+  }
+  grid.setAttribute("aria-label", displayedMonth.toLocaleDateString(undefined, { month: "long", year: "numeric" }));
 }
+function setPopover(id, open) {
+  const panel = $(id), toggle = id === "calendar-panel" ? $("calendar-toggle") : $("notifications-toggle");
+  panel.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(open));
+}
+function closeHeaderPopovers(except = "") {
+  for (const id of ["calendar-panel", "notification-panel"]) if (id !== except) setPopover(id, false);
+  if (except !== "network-panel") setNetworkOpen(false);
+}
+$("calendar-toggle").onclick = () => {
+  const open = $("calendar-panel").hidden;
+  closeHeaderPopovers("calendar-panel");
+  setPopover("calendar-panel", open);
+  if (open) renderCalendar();
+};
+$("calendar-prev").onclick = () => { displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1); renderCalendar(); };
+$("calendar-next").onclick = () => { displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1); renderCalendar(); };
+
+const notificationStorageKey = "portfolio.notifications.v1";
+const seenRepositoriesKey = "portfolio.github.seen.v1";
+const dndStorageKey = "portfolio.notifications.dnd.v1";
+let notifications = [];
+let doNotDisturb = false;
+try {
+  const savedNotifications = localStorage.getItem(notificationStorageKey);
+  notifications = savedNotifications === null ? [{ id: "welcome", title: "Welcome to the portfolio", message: "Explore projects, experience, education, and the résumé from the desktop or global search.", createdAt: new Date().toISOString() }] : JSON.parse(savedNotifications);
+    if (!Array.isArray(notifications)) notifications = [];
+    notifications = notifications.filter(item => item && typeof item === "object" && typeof item.id === "string" && typeof item.title === "string" && typeof item.message === "string").slice(0, 12);
+  doNotDisturb = localStorage.getItem(dndStorageKey) === "true";
+} catch { notifications = []; }
+function saveNotifications() {
+  try {
+    localStorage.setItem(notificationStorageKey, JSON.stringify(notifications.slice(0, 12)));
+    localStorage.setItem(dndStorageKey, String(doNotDisturb));
+  } catch { /* Notifications remain available for this page session. */ }
+}
+function renderNotifications() {
+  const list = $("notification-list");
+  list.replaceChildren();
+  $("notification-count").textContent = notifications.length ? String(Math.min(notifications.length, 99)) : "";
+  $("notifications-toggle").setAttribute("aria-label", `Portfolio notifications${notifications.length ? ` (${notifications.length})` : ""}`);
+  $("dnd-toggle").textContent = `Do Not Disturb: ${doNotDisturb ? "On" : "Off"}`;
+  $("dnd-toggle").setAttribute("aria-pressed", String(doNotDisturb));
+  if (!notifications.length) {
+    const empty = document.createElement("p"); empty.className = "notification-empty"; empty.textContent = "You’re all caught up."; list.append(empty);
+    return;
+  }
+  for (const item of notifications) {
+    const card = document.createElement("article"), title = document.createElement("strong"), time = document.createElement("time"), message = document.createElement("p"), dismiss = document.createElement("button");
+    card.className = "notification-item"; title.textContent = item.title; message.textContent = item.message;
+    const date = new Date(item.createdAt || "");
+    if (!Number.isNaN(date.valueOf())) { time.dateTime = date.toISOString(); time.textContent = date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }); }
+    dismiss.type = "button"; dismiss.textContent = "Dismiss"; dismiss.setAttribute("aria-label", `Dismiss ${item.title}`);
+    dismiss.onclick = () => { notifications = notifications.filter(value => value.id !== item.id); saveNotifications(); renderNotifications(); };
+    card.append(title, time, message, dismiss); list.append(card);
+  }
+}
+function addPortfolioNotification(id, title, message) {
+  if (doNotDisturb || notifications.some(item => item.id === id)) return;
+  notifications.unshift({ id, title, message, createdAt: new Date().toISOString() });
+  notifications = notifications.slice(0, 12);
+  saveNotifications();
+  renderNotifications();
+}
+renderNotifications();
+$("notifications-toggle").onclick = () => {
+  const open = $("notification-panel").hidden;
+  closeHeaderPopovers("notification-panel");
+  setPopover("notification-panel", open);
+};
+$("dnd-toggle").onclick = () => { doNotDisturb = !doNotDisturb; saveNotifications(); renderNotifications(); };
+$("clear-notifications").onclick = () => { notifications = []; saveNotifications(); renderNotifications(); };
+window.addEventListener("portfolio:github-repositories", event => {
+  const repos = event.detail?.repos;
+  if (!Array.isArray(repos)) return;
+  let previous = null;
+  try { previous = JSON.parse(localStorage.getItem(seenRepositoriesKey) || "null"); } catch {}
+  if (previous && typeof previous === "object") {
+    for (const repo of repos) {
+      const version = repo.updated_at || "";
+      if (previous[repo.name] === undefined) addPortfolioNotification(`github:new:${repo.name}:${version}`, `New public project: ${repo.name}`, repo.description || "A new public repository is available on GitHub.");
+      else if (previous[repo.name] !== version) addPortfolioNotification(`github:update:${repo.name}:${version}`, `Project updated: ${repo.name}`, repo.description || "This public GitHub repository was updated.");
+    }
+  }
+  try { localStorage.setItem(seenRepositoriesKey, JSON.stringify(Object.fromEntries(repos.map(repo => [repo.name, repo.updated_at || ""])))); } catch {}
+});
+$("calendar-toggle").setAttribute("aria-expanded", "false");
+$("notifications-toggle").setAttribute("aria-expanded", "false");
+document.addEventListener("click", event => {
+  if (!event.target.closest("#calendar-panel,#calendar-toggle")) setPopover("calendar-panel", false);
+  if (!event.target.closest("#notification-panel,#notifications-toggle")) setPopover("notification-panel", false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  if (!$("calendar-panel").hidden) { setPopover("calendar-panel", false); $("calendar-toggle").focus(); }
+  else if (!$("notification-panel").hidden) { setPopover("notification-panel", false); $("notifications-toggle").focus(); }
+});
+$("network-toggle").addEventListener("click", () => closeHeaderPopovers("network-panel"));
 function wallpaper() {
   const canvas = $("wallpaper");
   const ctx = canvas.getContext("2d");
@@ -3632,14 +4168,9 @@ log("Type help to see available commands.");
 paintFiles();
 paintTasks();
 clock();
-gauges(false);
 wallpaper();
 
 setInterval(clock, 10000);
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-  setInterval(() => {
-    if (!document.hidden) gauges(true);
-  }, 3100);
 </script>
 <script type="text/plain">MIT License
 
