@@ -15,9 +15,11 @@ output{font-variant-numeric:tabular-nums;color:#ffc69f}
 <header><label>Viewport <select id="size">
 <option>320 × 568</option><option>360 × 800</option><option selected>390 × 844</option><option>430 × 932</option><option>600 × 960</option><option>768 × 1024</option><option>820 × 1180</option><option>1024 × 768</option><option>1366 × 768</option><option>1920 × 1080</option><option>2560 × 1440</option>
 </select></label><button id="rotate">Rotate</button><output aria-live="polite"></output><a href="./" target="_blank" rel="noopener">Open portfolio ↗</a></header>
-<main><iframe title="Portfolio preview" src="./" width="390" height="844"></iframe></main>
+<main><iframe title="Portfolio preview" width="390" height="844"></iframe></main>
 <script>
 const panel=document.querySelector('main'), frame=document.querySelector('iframe'), size=document.querySelector('select');
+// Load a fresh build once. Rotating and resizing reuse the same document.
+frame.src='./?preview='+Date.now();
 let rotated=false;
 function fit(){
   const dims=size.value.split(' × ').map(Number);
