@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio · Responsive preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#eee;background:#181619;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{padding:10px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#282428}
+select,button,a{color:inherit;background:#383339;border:1px solid #72626b;border-radius:7px;padding:9px;font:inherit;text-decoration:none}
+button{cursor:pointer}button:hover,a:hover{background:#a13914}main{flex:1;position:relative;overflow:hidden;min-height:0}
+iframe{border:0;position:absolute;left:50%;top:50%;transform-origin:center;box-shadow:0 5px 40px #0009}
+output{font-variant-numeric:tabular-nums;color:#ffc69f}
+</style>
+<header><label>Viewport <select id="size">
+<option>320 × 568</option><option>360 × 800</option><option selected>390 × 844</option><option>430 × 932</option><option>600 × 960</option><option>768 × 1024</option><option>820 × 1180</option><option>1024 × 768</option><option>1366 × 768</option><option>1920 × 1080</option><option>2560 × 1440</option>
+</select></label><button id="rotate">Rotate</button><output aria-live="polite"></output><a href="./" target="_blank" rel="noopener">Open portfolio ↗</a></header>
+<main><iframe title="Portfolio preview" src="./" width="390" height="844"></iframe></main>
+<script>
+const panel=document.querySelector('main'), frame=document.querySelector('iframe'), size=document.querySelector('select');
+let rotated=false;
+function fit(){
+  const dims=size.value.split(' × ').map(Number);
+  const [width,height]=rotated?dims.reverse():dims;
+  const scale=Math.max(.01, Math.min(1,(panel.clientWidth-14)/width,(panel.clientHeight-14)/height));
+  frame.width=width; frame.height=height;
+  frame.style.transform='translate(-50%,-50%) scale('+scale+')';
+  document.querySelector('output').textContent=width+' × '+height+' · '+Math.round(scale*100)+'%';
+}
+size.onchange=()=>{rotated=false;fit()};
+document.querySelector('button').onclick=()=>{rotated=!rotated;fit()};
+window.addEventListener('resize',fit); fit();
+</script></html>
