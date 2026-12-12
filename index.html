@@ -1690,7 +1690,7 @@ body:after {content:'';position:fixed;inset:0;z-index:500;pointer-events:none;ba
 @media(max-width:640px) { .window,.overlay { left:0!important; top:0!important; width:100%!important; height:100%!important; min-width:0; min-height:0; max-width:100%; max-height:100%; resize:none; border-radius:0; } }
 /* Desktop surfaces share the available bounds between the shell bars. */
 #shortcuts { inset:8px; display:block; max-height:none; overflow:visible; pointer-events:none; z-index:2; }
-#shortcuts .shortcut { position:absolute; left:0; top:0; width:84px; height:76px; min-height:0; padding:4px; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; transition:background-color .14s,box-shadow .14s; }
+#shortcuts .shortcut { position:absolute; left:0; top:0; width:84px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;font-size:11px;text-align:center; height:76px; min-height:0; padding:4px; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; transition:background-color .14s,box-shadow .14s; }
 #shortcuts .shortcut.dragging { cursor:grabbing; z-index:2; background:#79516b55; box-shadow:0 5px 14px #0004; }
 .conky { width:min(292px,calc(100% - 24px)); height:auto; }
 .portfolio-stats > div { display:flex; flex-direction:column; gap:6px; padding:8px; }
@@ -1912,8 +1912,8 @@ body{position:relative;height:var(--visible-height,var(--screen));-webkit-text-s
   #quick-dock button{display:grid;place-items:center;gap:1px;padding:2px;min-width:46px;height:44px;font:11px system-ui;color:inherit;border-radius:7px}
   #quick-dock button:active{background:#8883}
   #quick-dock .icon{width:18px;height:18px;color:var(--orange)}
-  #desktop #shortcuts{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));align-content:start;align-items:start;justify-items:center;gap:6px 0;overflow:auto;pointer-events:auto;touch-action:pan-y;inset:6px;max-height:none}
-  #desktop #shortcuts .shortcut{position:static;transform:none!important;width:100%;max-width:96px;touch-action:pan-y}
+  #desktop #shortcuts{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));align-content:start;align-items:start;justify-items:center;gap:6px 0;overflow:auto;pointer-events:auto;touch-action:pan-y;inset:6px;max-height:none}
+  #desktop #shortcuts .shortcut{position:static;transform:none!important;width:100%;max-width:100px;touch-action:pan-y;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;font-size:11px;text-align:center;padding-inline:2px}
   #reader .reader-page{padding:16px;overflow-wrap:anywhere}
   #reader .reader-page h1{font-size:21px}
   #reader .pdf-work{margin:4px}
@@ -2163,7 +2163,7 @@ body{position:relative;height:var(--visible-height,var(--screen));-webkit-text-s
     </div>
     <nav id="launcher" aria-label="Applications" hidden>
       <div class="launcher-heading"><strong>Activities</strong><kbd>Ctrl / ⌘ K</kbd></div>
-      <input id="activity-search" type="search" aria-label="Search portfolio" placeholder="Search projects, documents, and apps" autocomplete="off">
+      <input id="activity-search" type="search" aria-label="Search portfolio" placeholder="Search apps and projects" autocomplete="off">
       <p id="search-status" role="status"></p>
       <div id="apps"></div>
     </nav>
